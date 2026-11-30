@@ -1,8 +1,15 @@
 [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.ziyad_zh2000.twa",
-        "sha256_cert_fingerprints": ["A4:A4:2F:A0:71:EA:E2:8F:68:CA:29:E5:C2:96:4A:F3:1E:42:87:46:FB:DF:CC:44:B1:DB:76:5D:50:2B:78:7A"]
-      }
-    }]
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.ziyad_zh2000.twa",
+    "sha256_cert_fingerprints": ["A4:A4:2F:A0:71:EA:E2:8F:68:CA:29:E5:C2:96:4A:F3:1E:42:87:46:FB:DF:CC:44:B1:DB:76:5D:50:2B:78:7A"]
+  }
+},{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.ziyad_zh2000.wordmatch",
+    "sha256_cert_fingerprints": ["59:1F:9A:3E:31:F2:77:8C:B6:06:86:3B:54:1F:65:80:EA:BB:F6:67:E7:9B:34:D5:58:8F:33:74:2A:E3:99:8B"]
+  }
+}]
