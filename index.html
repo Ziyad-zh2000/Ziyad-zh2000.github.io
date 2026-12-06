@@ -177,6 +177,9 @@ select{font-family:inherit;font-size:15px;padding:8px 10px;border-radius:12px;bo
 .menu a .ic{font-size:22px;width:30px;text-align:center}
 .menu a .d{display:block;font-weight:400;font-size:14px;color:var(--muted)}
 .mis{margin:6px 0;padding:8px 10px;border-radius:10px;background:var(--warn-soft);font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border-radius:12px;padding:8px 12px;font-size:15.5px;font-weight:600}
+.opt.on{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (max-width:600px){
  body{font-size:16px}.wrap{padding:8px 12px calc(92px + env(safe-area-inset-bottom))}
  .coach .who{width:76px}.coach.big .who{width:104px}
@@ -1106,9 +1109,507 @@ w:[["goal","something you want to achieve","My goal is to reach a C1 level."],
 ["one day","at some time in the future","One day, I will visit Canada."],
 ["succeed","do what you tried to do","I know you will succeed."],
 ["opportunity","a good chance","This job is a great opportunity."]],
-s:["Where do you see yourself in five years?","What is your biggest dream?","What have you achieved in this program?"]}
+s:["Where do you see yourself in five years?","What is your biggest dream?","What have you achieved in this program?"]},
+
+/* ===== BEGINNER PROGRAM · PART 1: FIRST WORDS ===== */
+{t:"Hello and goodbye",i:"The first words you say when you meet people, and when you leave.",n:"Say \"good night\" only when you leave or go to sleep. To say hello in the evening, say:",ne:"Good evening!",
+w:[["hello","👋 a word you say when you meet someone","Hello! My name is Sara."],
+["hi","👋 hello (friendly, with friends)","Hi, Omar! How are you?"],
+["goodbye","👋 a word you say when you leave","Goodbye! See you soon."],
+["good morning","☀️ hello, before 12 o'clock","Good morning, teacher!"],
+["good evening","🌆 hello, after about 6 o'clock","Good evening, everyone."],
+["good night","😴 goodbye, before you go to sleep","Good night, Mom."],
+["please","🙏 a polite word when you ask for something","A coffee, please."],
+["thank you","🙏 words you say when someone helps you","Thank you for the tea."],
+["sorry","😔 a word you say when you make a mistake","Sorry, I don't understand."],
+["yes","✅ the opposite of \"no\"","Yes, I am a student."],
+["no","❌ the opposite of \"yes\"","No, I am not from Rabat."],
+["nice to meet you","🤝 you say it when you meet someone for the first time","Hello, I'm Ali. Nice to meet you."]],
+s:["Say hello and write your name.","What do you say to a friend when you leave?","What do you say when someone helps you?"]},
+
+{t:"Numbers 1 to 12",i:"Numbers from 1 to 12. You use them every day: for prices, age and time.",
+w:[["one","🔢 1","I have one brother."],
+["two","🔢 2","She has two cats."],
+["three","🔢 3","I drink three glasses of water."],
+["four","🔢 4","My house has four rooms."],
+["five","🔢 5","I work five days a week."],
+["six","🔢 6","I get up at six every day."],
+["seven","🔢 7","There are seven days in a week."],
+["eight","🔢 8","The shop opens at eight."],
+["nine","🔢 9","My son is nine years old."],
+["ten","🔢 10","It costs ten dirhams."],
+["eleven","🔢 11","The bus comes at eleven."],
+["twelve","🔢 12","There are twelve months in a year."]],
+s:["How old are you? Write the number in words.","How many people are in your family?","How many rooms are in your house?"]},
+
+{t:"Bigger numbers",i:"Numbers for age, prices and kilometres. Listen and repeat each number.",n:"Be careful with the spelling:",ne:"forty (not \"fourty\") · ninety · a hundred",
+w:[["thirteen","🔢 13","My daughter is thirteen years old."],
+["fifteen","🔢 15","The class has fifteen students."],
+["twenty","🔢 20","I am twenty years old."],
+["thirty","🔢 30","It is thirty degrees today."],
+["forty","🔢 40","My father is forty."],
+["fifty","🔢 50","This shirt costs fifty dirhams."],
+["sixty","🔢 60","There are sixty minutes in an hour."],
+["seventy","🔢 70","My grandmother is seventy years old."],
+["eighty","🔢 80","The trip is eighty kilometres."],
+["ninety","🔢 90","Ninety people came to the party."],
+["a hundred","🔢 100","It costs a hundred dirhams."],
+["a thousand","🔢 1000","The city has more than a thousand shops."]],
+s:["How old is your mother or your father?","How much is a coffee in your city?","How many students are in your class?"]},
+
+{t:"Colors",i:"Colors help you describe everything around you: clothes, cars, food and the sky.",
+w:[["red","🔴 the color of tomatoes","Tomatoes are red."],
+["blue","🔵 the color of the sky","The sky is blue today."],
+["green","🟢 the color of grass and leaves","The leaves are green."],
+["yellow","🟡 the color of bananas and the sun","Bananas are yellow."],
+["black","⚫ the color of the night","I have a black bag."],
+["white","⚪ the color of milk and snow","Milk is white."],
+["orange","🟠 a color between red and yellow","He has an orange T-shirt."],
+["brown","🟤 the color of coffee and chocolate","My eyes are brown."],
+["pink","🩷 light red","Her dress is pink."],
+["purple","🟣 a mix of red and blue","I like purple flowers."],
+["grey","🩶 a color between black and white","The sky is grey in winter."],
+["dark","🌑 almost black (dark blue, dark green)","He has a dark blue car."]],
+s:["What is your favorite color?","What color is your phone?","What colors are your clothes today?"]},
+
+{t:"My family",i:"Words for the people in your family.",
+w:[["mother","👩 your mom","My mother is a nurse."],
+["father","👨 your dad","My father works in a shop."],
+["parents","👨‍👩 your mother and your father","My parents live in Marrakech."],
+["brother","👦 a boy with the same parents as you","My brother is a student."],
+["sister","👧 a girl with the same parents as you","My sister lives in Agadir."],
+["son","👦 your boy child","Their son is five years old."],
+["daughter","👧 your girl child","Their daughter likes school."],
+["husband","👨 the man you are married to","Her husband is a driver."],
+["wife","👩 the woman you are married to","His wife is a teacher."],
+["grandmother","👵 the mother of your mother or father","My grandmother makes good bread."],
+["grandfather","👴 the father of your mother or father","My grandfather is eighty years old."],
+["uncle","👨 the brother of your mother or father","My uncle lives in Casablanca."]],
+s:["How many brothers and sisters do you have?","Tell me about your mother or your father.","Who is the oldest person in your family?"]},
+
+{t:"The body",i:"Words for the parts of your body.",
+w:[["head","🙂 the top part of your body","My head hurts."],
+["hair","💇 it grows on your head","She has long black hair."],
+["face","🙂 the front of your head","Wash your face with water."],
+["eyes","👀 you see with them","He has brown eyes."],
+["ears","👂 you hear with them","Cats have small ears."],
+["nose","👃 you smell with it","My nose is cold."],
+["mouth","👄 you eat and talk with it","Open your mouth, please."],
+["teeth","🦷 small white things in your mouth","I clean my teeth every morning."],
+["hand","✋ it has five fingers","Raise your hand, please."],
+["arm","💪 between your shoulder and your hand","My arm is tired."],
+["leg","🦵 you walk with it","My left leg hurts."],
+["foot","🦶 the part at the end of your leg","I have a small cut on my foot."]],
+s:["What color are your eyes?","Describe your hair.","What do you do with your hands?"]},
+
+{t:"Days of the week",i:"The seven days, and words to talk about them.",n:"In English, days always start with a capital letter:",ne:"Monday, Friday, Sunday",
+w:[["Monday","📅 the first day of the work week","I start work on Monday."],
+["Tuesday","📅 the day after Monday","We have English class on Tuesday."],
+["Wednesday","📅 the day after Tuesday","The market is open on Wednesday."],
+["Thursday","📅 the day after Wednesday","I see my friends on Thursday."],
+["Friday","📅 the day after Thursday","We eat couscous on Friday."],
+["Saturday","📅 the day after Friday","I clean the house on Saturday."],
+["Sunday","📅 the day after Saturday","I rest at home on Sunday."],
+["day","🌞 24 hours","I drink tea every day."],
+["week","📅 7 days","I study English two hours a week."],
+["weekend","🏖️ Saturday and Sunday","What do you do at the weekend?"],
+["today","📍 this day","Today is a beautiful day."],
+["tomorrow","➡️ the day after today","See you tomorrow!"]],
+s:["What is your favorite day of the week? Why?","What do you do at the weekend?","What do you do on Friday?"]},
+
+{t:"Months of the year",i:"The twelve months. Use \"in\" with months: in May, in July.",n:"Months always start with a capital letter:",ne:"in January · in August",
+w:[["January","🗓️ month 1","The year starts in January."],
+["February","🗓️ month 2","February is a short month."],
+["March","🗓️ month 3","My birthday is in March."],
+["April","🗓️ month 4","It rains a lot in April."],
+["May","🗓️ month 5","The weather is nice in May."],
+["June","🗓️ month 6","School finishes in June."],
+["July","🗓️ month 7","It is very hot in July."],
+["August","🗓️ month 8","We go to the beach in August."],
+["September","🗓️ month 9","School starts in September."],
+["October","🗓️ month 10","The weather is cool in October."],
+["November","🗓️ month 11","It gets cold in November."],
+["December","🗓️ month 12","The year ends in December."]],
+s:["When is your birthday?","What is your favorite month? Why?","What is the weather like in July in your city?"]},
+
+{t:"Telling the time",i:"Words to say the time and the parts of the day.",n:"For 3:00 say \"three o'clock\". For 3:30 say:",ne:"half past three",
+w:[["o'clock","🕐 exactly at the hour (3:00 = three o'clock)","I wake up at seven o'clock."],
+["half past","🕧 30 minutes after the hour (3:30)","The class starts at half past nine."],
+["quarter past","🕒 15 minutes after the hour (3:15)","The bus leaves at quarter past eight."],
+["quarter to","🕘 15 minutes before the hour (2:45 = quarter to three)","I finish work at quarter to five."],
+["minute","⏱️ 60 seconds","Wait a minute, please."],
+["hour","⏰ 60 minutes","The lesson is one hour long."],
+["morning","🌅 the time from when you wake up to 12 o'clock","I drink coffee in the morning."],
+["afternoon","🌤️ the time from 12 o'clock to about 6 o'clock","I study in the afternoon."],
+["evening","🌆 the time from about 6 o'clock to night","We watch TV in the evening."],
+["night","🌙 when it is dark and people sleep","I sleep eight hours every night."],
+["early","🐓 before the usual time","I get up early on Monday."],
+["late","🐢 after the usual time","The bus is late again."]],
+s:["What time do you wake up?","What do you do in the evening?","Are you usually early or late?"]},
+
+{t:"Food",i:"Words for the food you eat every day, and for the meals of the day.",
+w:[["bread","🍞 we buy it every day from the baker","I eat bread with olive oil."],
+["rice","🍚 small white grains that we cook","We eat rice with fish."],
+["meat","🥩 food from animals like cows and sheep","We eat meat on Sunday."],
+["chicken","🍗 meat from a bird","My mother cooks chicken with lemon."],
+["fish","🐟 an animal that lives in water; we eat it","I like fish from Essaouira."],
+["eggs","🥚 food from a chicken","I eat two eggs for breakfast."],
+["cheese","🧀 a food made from milk","I want a cheese sandwich."],
+["soup","🥣 hot liquid food, like harira","Harira is a Moroccan soup."],
+["sugar","🍬 it makes tea sweet","I put sugar in my tea."],
+["breakfast","🍳 the first meal of the day","I eat breakfast at seven."],
+["lunch","🥗 the meal in the middle of the day","We have lunch at one o'clock."],
+["dinner","🍽️ the meal in the evening","We have dinner at nine."]],
+s:["What do you eat for breakfast?","What is your favorite food?","What do you eat for dinner?"]},
+
+{t:"Drinks and the table",i:"Drinks, and the things you use when you eat and drink.",
+w:[["water","💧 you drink it when you are thirsty","Can I have some water, please?"],
+["tea","🍵 a hot drink; in Morocco we make it with mint","We drink mint tea every day."],
+["coffee","☕ a hot black drink","My father drinks coffee after lunch."],
+["milk","🥛 a white drink from cows","Children drink milk."],
+["juice","🧃 a drink made from fruit","I want an orange juice."],
+["cup","☕ you drink hot drinks from it","A cup of coffee, please."],
+["glass","🥛 you drink water from it","A glass of water, please."],
+["bottle","🍾 a tall thing for water or oil","I buy a bottle of water."],
+["plate","🍽️ you put food on it","Put the bread on the plate."],
+["spoon","🥄 you eat soup with it","I eat soup with a spoon."],
+["fork","🍴 you eat rice or salad with it","Can I have a fork, please?"],
+["knife","🔪 you cut food with it","Be careful with the knife."]],
+s:["What do you drink in the morning?","How many glasses of water do you drink every day?","Do you like coffee or tea?"]},
+
+{t:"Fruit",i:"Names of fruit. Many of them grow in Morocco.",
+w:[["apple","🍎 a round fruit, red or green","I eat an apple every day."],
+["banana","🍌 a long yellow fruit","I put a banana in my bag."],
+["grapes","🍇 small round fruit; they grow in groups","I bought a kilo of grapes."],
+["lemon","🍋 a yellow fruit; it is sour","Put some lemon on the fish."],
+["strawberry","🍓 a small red fruit","This strawberry is very sweet."],
+["watermelon","🍉 a big green fruit, red inside","We eat watermelon in summer."],
+["dates","🌴 sweet brown fruit from the palm tree","We eat dates in Ramadan."],
+["figs","🟣 soft sweet fruit; they grow in summer","My grandmother has figs in her garden."],
+["peach","🍑 a soft round fruit, orange and pink","This peach is soft and sweet."],
+["pear","🍐 a green or yellow fruit, a bit like an apple","I eat a pear after lunch."],
+["pomegranate","🔴 a red fruit with many small seeds inside","Pomegranate juice is red."],
+["olives","🫒 small green or black fruit; we make oil from them","Morocco has a lot of olives."]],
+s:["What is your favorite fruit?","What fruit do you eat in summer?","What fruit grows in your region?"]},
+
+{t:"Vegetables",i:"Names of vegetables. You need them for salad, tajine and couscous.",
+w:[["tomatoes","🍅 red vegetables; we use them in salad and tajine","I need a kilo of tomatoes."],
+["potatoes","🥔 brown vegetables; we make fries from them","I love fried potatoes."],
+["onions","🧅 vegetables that make you cry when you cut them","Cut the onions first."],
+["carrots","🥕 long orange vegetables","Rabbits like carrots."],
+["garlic","🧄 a small white vegetable with a strong taste","Put some garlic in the soup."],
+["pepper","🫑 a green, red or yellow vegetable","I like green pepper in salad."],
+["cucumber","🥒 a long green vegetable for salad","Cut the cucumber for the salad."],
+["lettuce","🥬 big green leaves we eat in salad","Wash the lettuce well."],
+["beans","🫘 small vegetables we cook in soup","We cook white beans in winter."],
+["eggplant","🍆 a long purple vegetable","My mother cooks eggplant with garlic."],
+["pumpkin","🎃 a big orange vegetable","We put pumpkin in couscous."],
+["peas","🫛 small round green vegetables","I like peas with meat."]],
+s:["What vegetables do you eat often?","What vegetables do you put in a tajine?","Is there a vegetable you don't like?"]},
+
+{t:"Rooms in the house",i:"Words for the rooms and the parts of a house.",
+w:[["house","🏠 a building where a family lives","My house is near the school."],
+["apartment","🏢 a home in a big building","We live in a small apartment."],
+["room","🚪 a part of a house with walls and a door","There is one room for the guests."],
+["bedroom","🛏️ the room where you sleep","My bedroom is small but nice."],
+["bathroom","🚿 the room where you wash","The bathroom is next to the kitchen."],
+["kitchen","🍳 the room where you cook","My mother is in the kitchen."],
+["living room","🛋️ the room where the family sits and watches TV","We watch TV in the living room."],
+["door","🚪 you open it to go in or out","Please close the door."],
+["window","🪟 glass in the wall; you look outside through it","Open the window, please. It's hot."],
+["floor","⬇️ the part of the room you walk on","The floor is clean."],
+["wall","🧱 the side of a room","There is a clock on the wall."],
+["stairs","🪜 you walk up and down them","The stairs are next to the door."]],
+s:["How many rooms are in your house?","What is your favorite room? Why?","Describe your bedroom."]},
+
+{t:"Things in the house",i:"Words for the furniture and things in your home.",
+w:[["bed","🛏️ you sleep on it","My bed is very comfortable."],
+["table","🪑 we eat at it","The food is on the table."],
+["chair","🪑 you sit on it","Sit on this chair, please."],
+["sofa","🛋️ a long soft seat for two or three people","My father sleeps on the sofa."],
+["TV","📺 you watch films and news on it","The TV is in the living room."],
+["fridge","🧊 it keeps food and drinks cold","Put the milk in the fridge."],
+["lamp","💡 it gives light","Turn on the lamp, please."],
+["carpet","🟥 a big soft thing on the floor","We have a red Moroccan carpet."],
+["mirror","🪞 you see your face in it","Look in the mirror."],
+["cupboard","🗄️ you keep plates or clothes in it","The cups are in the cupboard."],
+["shower","🚿 you wash your body under it","I take a shower every morning."],
+["key","🔑 you open the door with it","I can't find my key."]],
+s:["What is in your bedroom?","What is in your kitchen?","What do you do on the sofa?"]},
+
+/* ===== BEGINNER PROGRAM · PART 2: EVERYDAY LIFE ===== */
+{t:"In the classroom",i:"Words you need when you study and learn.",
+w:[["teacher","👩‍🏫 the person who teaches the class","Our teacher is very kind."],
+["student","🧑‍🎓 a person who studies","I am a student of English."],
+["book","📘 you read it; it has many pages","Open your book at page ten."],
+["notebook","📓 you write your lessons in it","Write the new words in your notebook."],
+["pen","🖊️ you write with it (blue or black)","Can I borrow your pen?"],
+["pencil","✏️ you write with it, and you can erase it","Draw with a pencil."],
+["bag","🎒 you carry your books in it","My bag is heavy."],
+["desk","🪑 a table for studying or working","Put your books on the desk."],
+["board","⬛ the teacher writes on it","Look at the board, please."],
+["page","📄 one side of a piece of paper in a book","Read page five."],
+["question","❓ you ask it when you want to know something","Can I ask a question?"],
+["answer","💬 what you say or write after a question","What is the answer?"]],
+s:["What is in your bag?","Do you have a good teacher? Describe him or her.","Why do you study English?"]},
+
+{t:"Jobs",i:"Words for jobs and the people who do them.",n:"Use \"a\" or \"an\" before a job:",ne:"I am a driver. · She is an engineer.",
+w:[["job","💼 the work you do to get money","I like my job."],
+["doctor","🩺 a person who helps sick people","The doctor works in a hospital."],
+["nurse","💉 a person who helps the doctor and sick people","My sister is a nurse."],
+["farmer","🧑‍🌾 a person who works on the land with plants and animals","The farmer has many sheep."],
+["driver","🚕 a person who drives a car, bus or taxi","The driver is waiting outside."],
+["waiter","🍽️ a person who brings food and drinks in a café or restaurant","The waiter brings our tea."],
+["engineer","👷 a person who plans buildings, roads or machines","My cousin is an engineer."],
+["mechanic","🔧 a person who repairs cars","The mechanic repairs my car."],
+["baker","🥖 a person who makes bread","The baker opens at six."],
+["shopkeeper","🏪 a person who has a small shop","The shopkeeper is very friendly."],
+["police officer","👮 a person who keeps people safe","Ask the police officer for help."],
+["boss","👔 the person you work for","My boss is happy with my work."]],
+s:["What is your job, or what job do you want?","What does your father or mother do?","What job is difficult? Why?"]},
+
+{t:"Everyday verbs",i:"Verbs for things you do every day. A verb is an action word.",n:"After he / she / it, add -s to the verb:",ne:"I work → she works · I study → he studies",
+w:[["eat","🍽️ put food in your mouth","I eat bread every morning."],
+["drink","🥤 take water or tea in your mouth","Drink a lot of water."],
+["sleep","😴 rest with your eyes closed at night","I sleep at eleven."],
+["wake up","⏰ stop sleeping","I wake up at seven."],
+["wash","🧼 make something clean with water","Wash your hands before you eat."],
+["cook","🍳 make food hot and ready to eat","My father can cook very well."],
+["read","📖 look at words and understand them","I read a book every month."],
+["write","✍️ make words with a pen","Write your name here."],
+["listen","👂 hear something carefully","Listen to the teacher."],
+["speak","🗣️ say words","Do you speak English?"],
+["work","💼 do your job","I work in an office."],
+["study","📚 learn something","I study English every day."]],
+s:["What time do you wake up and sleep?","What do you eat and drink every day?","Write three things you do every day."]},
+
+{t:"Moving and doing",i:"More action verbs. You use them all the time.",
+w:[["go","➡️ move to another place","I go to work by bus."],
+["come","⬅️ move to the place where someone is","Come here, please."],
+["walk","🚶 move on your feet","I walk to school."],
+["run","🏃 move very fast on your feet","I run in the park every morning."],
+["sit","🪑 put your body on a chair","Please sit here."],
+["stand","🧍 be on your feet","Stand in the line, please."],
+["open","📂 the opposite of close","Open your book, please."],
+["close","📕 the opposite of open","Close the door, please."],
+["give","🎁 put something in someone's hand","Give me the pen, please."],
+["take","✋ get something with your hand","Take a cake. They are for you."],
+["buy","🛒 get something and pay money for it","I buy bread every day."],
+["help","🤝 do something for someone","Can you help me, please?"]],
+s:["How do you go to work or school?","Where do you sit in class?","What do you buy every week?"]},
+
+{t:"Describing things",i:"Adjectives tell us how things are. They come before the thing: a big house.",n:"In English, the adjective comes before the word:",ne:"a new car (not \"a car new\")",
+w:[["big","🐘 not small","Casablanca is a big city."],
+["small","🐭 not big","I have a small car."],
+["hot","🔥 very warm","The tea is hot. Be careful!"],
+["cold","🧊 not hot","The water is cold."],
+["new","✨ not old; you just bought it","I have a new phone."],
+["old","🏚️ not new; or not young","This is an old house."],
+["fast","🐆 quick; not slow","The train is fast."],
+["slow","🐢 not fast","My computer is very slow."],
+["cheap","🪙 it costs little money","The fruit is cheap at the market."],
+["expensive","💰 it costs a lot of money","This phone is expensive."],
+["clean","🧽 not dirty","My kitchen is clean."],
+["dirty","🟫 not clean","Your shoes are dirty."]],
+s:["Describe your phone.","Is your city big or small?","What is expensive in your country?"]},
+
+{t:"More adjectives",i:"More words to describe people and things.",
+w:[["good","👍 nice; the opposite of bad","This is a good book."],
+["bad","👎 not good","The weather is bad today."],
+["easy","😌 not difficult","This exercise is easy."],
+["difficult","😓 not easy","English spelling is difficult."],
+["beautiful","🌸 very nice to look at","Marrakech is a beautiful city."],
+["young","👶 not old","My brother is young. He is six."],
+["rich","💎 has a lot of money","He is a rich man."],
+["poor","🪙 has very little money","They are poor, but they are happy."],
+["strong","💪 has a lot of power","My father is very strong."],
+["weak","🥀 not strong","I feel weak today."],
+["full","🍽️ has no more space","The bus is full."],
+["empty","🫙 has nothing inside","The bottle is empty."]],
+s:["Is English easy or difficult for you?","Describe a beautiful place you know.","Describe a person in your family."]},
+
+{t:"Where is it?",i:"These small words say where things are.",
+w:[["in","📦 inside something","The keys are in my bag."],
+["on","🔝 on top of something","The book is on the table."],
+["under","⬇️ below something","The cat is under the bed."],
+["next to","↔️ very close, at the side","The bank is next to the school."],
+["behind","🔙 at the back of something","The garden is behind the house."],
+["in front of","🔜 at the front of something","The car is in front of the house."],
+["between","↔️ in the middle of two things","The shop is between the bank and the café."],
+["near","📍 not far","I live near the market."],
+["far from","🛣️ a long way from","My house is far from the city."],
+["here","👇 in this place","Come and sit here."],
+["there","👉 in that place","Put the box over there."],
+["opposite","🔁 on the other side of the street","The pharmacy is opposite the mosque."]],
+s:["Where is your phone now?","What is next to your house?","Is your work near or far from your home?"]},
+
+{t:"Question words",i:"Words to ask questions. They come at the start of the question.",
+w:[["what","❓ asks about a thing","What is your name?"],
+["where","📍 asks about a place","Where do you live?"],
+["when","🕐 asks about a time or a day","When is your birthday?"],
+["who","👤 asks about a person","Who is your teacher?"],
+["why","🤔 asks for a reason","Why are you sad?"],
+["how","🔧 asks about the way to do something, or how you are","How do you go to work?"],
+["which","👉 asks you to choose from a few things","Which color do you like, red or blue?"],
+["how much","💰 asks about a price","How much is this bag?"],
+["how many","🔢 asks about a number of things","How many brothers do you have?"],
+["how old","🎂 asks about age","How old are you?"],
+["what time","⏰ asks about the hour","What time is it?"],
+["whose","🔑 asks who has something","Whose phone is this?"]],
+s:["Where do you live?","Write one question with \"why\".","How many people live in your house?"]},
+
+{t:"How do you feel?",i:"Simple words to say how you feel right now.",n:"Use \"I am\" or \"I'm\" with these words:",ne:"I'm hungry. · I am tired.",
+w:[["happy","😊 you feel good; you smile","I am happy today."],
+["sad","😢 you feel bad; you want to cry","She is sad because her cat is sick."],
+["angry","😠 you feel bad and you want to shout","My father is angry with me."],
+["tired","🥱 you need to rest or sleep","I am tired after work."],
+["hungry","🍽️ you want to eat","I'm hungry. Let's eat!"],
+["thirsty","🥤 you want to drink","I'm thirsty. Can I have some water?"],
+["sick","🤒 not well; you need a doctor","My son is sick today."],
+["scared","😨 afraid","I am scared of dogs."],
+["bored","😐 you have nothing interesting to do","I am bored. Let's go out."],
+["fine","🙂 OK; good","I'm fine, thank you."],
+["busy","📋 you have a lot of things to do","Sorry, I'm busy now."],
+["sleepy","😪 you want to sleep","The baby is sleepy."]],
+s:["How do you feel today?","What do you do when you are bored?","What makes you happy?"]},
+
+{t:"Around the town",i:"Places you can find in a town or a city.",
+w:[["school","🏫 children go there to learn","My children go to school by bus."],
+["mosque","🕌 a place where Muslims pray","The mosque is near my house."],
+["hospital","🏥 sick people go there to see a doctor","My aunt works in a hospital."],
+["pharmacy","💊 you buy medicine there","Is there a pharmacy near here?"],
+["market","🧺 you buy fruit and vegetables there","I go to the market on Sunday."],
+["shop","🏪 you buy things there","The shop closes at nine."],
+["café","☕ you drink coffee or tea there","Let's meet at the café."],
+["restaurant","🍽️ you eat a meal there and pay","This restaurant has good tajine."],
+["post office","📮 you send letters there","The post office is in the city center."],
+["park","🌳 a green place with trees for walking and playing","Children play in the park."],
+["street","🛣️ a road in a town, with houses and shops","I live on a quiet street."],
+["supermarket","🛒 a very big shop for food and many things","I buy milk at the supermarket."]],
+s:["What places are near your house?","Where do you buy fruit and vegetables?","What is your favorite café or restaurant?"]},
+
+{t:"Transport",i:"Words to talk about how you move from one place to another.",n:"Say \"by\" + transport, but \"on foot\":",ne:"by bus · by car · on foot",
+w:[["car","🚗 you drive it on the road","My father has a white car."],
+["bus","🚌 a big car for many people","I go to work by bus."],
+["taxi","🚕 a car you pay to take you somewhere","Let's take a taxi to the station."],
+["train","🚆 it goes on rails from city to city","The train to Rabat is fast."],
+["plane","✈️ it flies in the sky","The plane is in the sky now."],
+["bike","🚲 it has two wheels; you move it with your legs","My son goes to school by bike."],
+["motorbike","🏍️ a bike with an engine","He drives a motorbike in the city."],
+["boat","⛵ it goes on water","We took a boat on the sea."],
+["station","🚉 the place where trains or buses stop","The station is near the market."],
+["drive","🚘 make a car move","Can you drive a car?"],
+["ride","🚴 sit on a bike or a horse and make it move","I ride my bike in the park."],
+["on foot","🚶 walking","I go to the market on foot."]],
+s:["How do you go to work or school?","Can you drive? Do you have a car?","What transport do you like? Why?"]},
+
+{t:"Animals",i:"Names of animals you can see at home, on a farm or in nature.",
+w:[["cat","🐈 a small animal that lives in houses","Our cat sleeps all day."],
+["dog","🐕 an animal that protects the house","The dog is in the garden."],
+["horse","🐎 a big animal that people ride","He rides a horse on the beach."],
+["donkey","🫏 an animal that carries heavy things in villages","The donkey carries water."],
+["camel","🐪 an animal of the desert","We rode a camel in Merzouga."],
+["bird","🐦 an animal that flies","A bird is singing outside."],
+["mouse","🐭 a very small grey animal","The cat wants to catch the mouse."],
+["rabbit","🐇 a small animal with long ears","My son has a white rabbit."],
+["lion","🦁 a big wild cat, the \"king\" of animals","The lion is a strong animal."],
+["monkey","🐒 an animal that climbs trees","You can see a monkey in the Ifrane forest."],
+["elephant","🐘 a very big grey animal","The elephant is the biggest animal on land."],
+["snake","🐍 a long animal with no legs","There is a snake in the garden!"]],
+s:["Do you have an animal at home?","What is your favorite animal? Why?","What animals live in your region?"]},
+
+{t:"Clothes",i:"Words for the clothes you wear every day.",n:"These words are always plural:",ne:"trousers · jeans · shoes · socks",
+w:[["shirt","👔 clothes for the top of your body, with buttons","He wears a white shirt to work."],
+["T-shirt","👕 a simple shirt with short arms","I wear a T-shirt in summer."],
+["trousers","👖 clothes for your legs","These trousers are too long."],
+["jeans","👖 blue trousers made of strong cotton","I like my old jeans."],
+["dress","👗 one piece of clothes for women, from top to legs","She has a beautiful dress."],
+["skirt","👗 clothes for women, from the waist down","My sister wears a long skirt."],
+["shoes","👞 you wear them on your feet","These shoes are new."],
+["socks","🧦 you wear them on your feet, under your shoes","I need clean socks."],
+["jacket","🧥 a short coat","Take your jacket. It's cold."],
+["hat","👒 you wear it on your head","Wear a hat in the sun."],
+["djellaba","🧕 a long Moroccan robe with a hood","My grandfather wears a djellaba on Friday."],
+["wear","👚 have clothes on your body","What do you wear to work?"]],
+s:["What are you wearing today?","What do you wear in winter?","What do you wear for a party or a wedding?"]},
+
+{t:"The weather",i:"Simple words to say what the weather is like.",n:"Ask and answer like this:",ne:"What's the weather like? · It's sunny.",
+w:[["weather","🌦️ sun, rain, wind… how it is outside","The weather is nice today."],
+["sun","☀️ it gives us light and heat in the day","The sun is very hot in summer."],
+["rain","🌧️ water that falls from the sky","I don't like the rain."],
+["wind","🌬️ moving air","The wind is very strong today."],
+["snow","❄️ white cold rain; it falls in winter on the mountains","There is snow in Ifrane."],
+["sunny","☀️ with a lot of sun","It's sunny in Marrakech."],
+["rainy","🌧️ with a lot of rain","Tangier is rainy in winter."],
+["cloudy","☁️ with a lot of clouds","It's cloudy. Maybe it will rain."],
+["warm","🌤️ a little hot; nice","It's warm in spring."],
+["summer","🏖️ the hot season","We go to the beach in summer."],
+["winter","🧣 the cold season","It is cold in winter."],
+["umbrella","☂️ it keeps you dry in the rain","Take an umbrella. It's rainy."]],
+s:["What's the weather like today?","What is your favorite season? Why?","What do you wear when it's rainy?"]},
+
+{t:"Countries and languages",i:"Words to talk about where you are from and the languages you speak.",n:"Countries and languages start with a capital letter:",ne:"I'm from Morocco. I speak Arabic.",
+w:[["country","🗺️ a land with its own government, like Morocco","Morocco is a beautiful country."],
+["city","🏙️ a big town","Fes is an old city."],
+["capital","🏛️ the main city of a country","Rabat is the capital of Morocco."],
+["language","🗣️ the words people use, like Arabic or English","English is an international language."],
+["Morocco","🇲🇦 a country in North Africa","I am from Morocco."],
+["Moroccan","🇲🇦 from Morocco","Moroccan food is famous."],
+["Arabic","🗣️ the language of Morocco and many other countries","My children speak Arabic at home."],
+["English","🗣️ the language of England, the USA and many countries","I am learning English."],
+["French","🗣️ the language of France","Many Moroccans speak French."],
+["Spain","🇪🇸 a country in Europe, north of Morocco","My uncle lives in Spain."],
+["Spanish","🗣️ the language of Spain","People in the north speak some Spanish."],
+["world","🌍 all the countries together","I want to travel around the world."]],
+s:["Where are you from?","What languages do you speak?","What country do you want to visit? Why?"]}
 ];
-const PHASES=[{n:1,t:"Speaking basics",from:1,to:20},{n:2,t:"Conversation tools",from:21,to:40},{n:3,t:"Fluency",from:41,to:60}];
+
+const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const PROGRAMS={
+ beg:{k:"beg",name:"Beginner",ic:"🌱",lvl:"A1–A2",d:"Your first English words: numbers, family, food, the home, the town and more.",parts:[{t:"First words",ids:rng(61,75)},{t:"Everyday life",ids:rng(76,90)}]},
+ int:{k:"int",name:"Intermediate",ic:"🌿",lvl:"B1",d:"Talk about yourself, your day, your feelings, travel, health and money.",parts:[{t:"Speaking basics",ids:rng(1,20)},{t:"Travel, health and money",ids:rng(31,40)}]},
+ adv:{k:"adv",name:"Advanced",ic:"🌳",lvl:"B2–C1",d:"Phrasal verbs, linking words, idioms, English for work, and fluency.",parts:[{t:"Conversation tools",ids:rng(21,30)},{t:"Fluency and work",ids:rng(41,60)}]}};
+const PORDER=["beg","int","adv"];
+PORDER.forEach(k=>{const p=PROGRAMS[k];p.ids=p.parts.flatMap(x=>x.ids)});
+const progOf=id=>PROGRAMS[PORDER.find(k=>PROGRAMS[k].ids.includes(id))]||PROGRAMS.int;
+const lnum=id=>progOf(id).ids.indexOf(id)+1;
+
+/* ===== LEVEL TEST: [question, options, index of the correct option] ===== */
+const TEST=[
+ {t:"Part 1 · Basic English",c:"<b>Part 1:</b> basic English. Read each question and choose the right answer. Press 🔊 to listen.",qs:[
+  ["Hello! How ___ you?",["is","am","are","be"],2],
+  ["What color is a banana?",["blue","yellow","black","green"],1],
+  ["My father's mother is my ___.",["sister","aunt","grandmother","daughter"],2],
+  ["The day after Monday is ___.",["Sunday","Tuesday","Friday","Wednesday"],1],
+  ["I ___ water every day.",["drink","eat","sleep","read"],0],
+  ["She ___ a teacher.",["am","is","are","be"],1],
+  ["Seven + three = ___",["eight","ten","twelve","nine"],1],
+  ["The opposite of \"hot\" is ___.",["big","cold","new","fast"],1],
+  ["Where do people usually sleep?",["in the kitchen","in the bedroom","in the car","in the garden"],1],
+  ["I have two ___.",["brother","brothers","brotheres","a brothers"],1]]},
+ {t:"Part 2 · Intermediate English",c:"Very good! <b>Part 2</b> is a little more difficult. Take your time.",qs:[
+  ["I worked for 12 hours today. I'm ___.",["excited","exhausted","generous","curly"],1],
+  ["He always tells the truth. He is ___.",["honest","lazy","rude","shy"],0],
+  ["I ___ in Marrakech since 2015.",["live","am living","have lived","lived"],2],
+  ["If it rains tomorrow, we ___ at home.",["stay","will stay","stayed","would stay"],1],
+  ["Excuse me, how do I get ___ the train station?",["to","at","in","on"],0],
+  ["This is too expensive. Can you give me a ___?",["discount","salary","ticket","bill"],0],
+  ["I felt ___ when the problem was finally solved.",["worried","relieved","nervous","furious"],1],
+  ["The doctor gave me a ___ for some medicine.",["prescription","passport","receipt","menu"],0],
+  ["We arrived late ___ the traffic was terrible.",["so","because","but","although"],1],
+  ["She ___ dinner when I called her.",["cooked","was cooking","cooks","has cooked"],1]]},
+ {t:"Part 3 · Advanced English",c:"Excellent! <b>Part 3</b> is the most difficult part. Do your best.",qs:[
+  ["I'm busy today. Can we ___ the meeting until next week?",["put off","put on","take after","give up"],0],
+  ["___ the rain, we finished the work outside.",["Although","Despite","Because","However"],1],
+  ["If I ___ more time, I would study French.",["have","had","will have","would have"],1],
+  ["\"It's a piece of cake\" means:",["it's very easy","it's delicious","it's very small","it's expensive"],0],
+  ["The project was ___ because the money stopped.",["called off","called up","looked after","run into"],0],
+  ["By next year, I ___ my degree.",["finish","will have finished","have finished","am finishing"],1],
+  ["We need to ___ a decision before Friday.",["do","make","get","put"],1],
+  ["I wish I ___ to the meeting yesterday.",["went","had gone","go","would go"],1],
+  ["Hardly ___ the room when the phone rang.",["I had entered","had I entered","I entered","did I entered"],1],
+  ["Her proposal was rejected; ___, she didn't give up.",["therefore","nevertheless","moreover","otherwise"],1]]}];
+
 
 
 /* ================= STATE ================= */
@@ -1143,10 +1644,15 @@ const sp=(t,label,rate)=>h("button",{cls:"sm",type:"button",onclick:()=>say(t,ra
 function seeded(n){let x=n*9301+49297;return()=>{x=(x*9301+49297)%233280;return x/233280}}
 function shuffle(arr,seed){const r=seeded(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const isDone=n=>!!(S.res[n]&&S.res[n].ex1&&S.res[n].ex2);
-const doneCount=()=>{let c=0;for(let i=1;i<=N;i++)if(isDone(i))c++;return c};
-const current=()=>{for(let i=1;i<=N;i++)if(!isDone(i))return i;return N};
-const weekOf=n=>Math.ceil(n/5);
-const phaseOf=n=>PHASES.find(p=>n>=p.from&&n<=p.to);
+const P=()=>PROGRAMS[S.level]||PROGRAMS.int;
+const doneCount=(p=P())=>p.ids.filter(i=>isDone(i)).length;
+const current=(p=P())=>p.ids.find(i=>!isDone(i))||p.ids[p.ids.length-1];
+const weekOf=n=>Math.ceil(lnum(n)/5);
+const nextIn=n=>{const p=progOf(n),i=p.ids.indexOf(n);return p.ids[i+1]||0};
+const prevIn=n=>{const p=progOf(n),i=p.ids.indexOf(n);return i>0?p.ids[i-1]:0};
+const wget=k=>{const w=S.weak[k];return (w&&ALLW.find(x=>x.l===w.l&&x.w.toLowerCase()===k))||WMAP[k]};
+const setPill=()=>{const p=P();document.getElementById("toppill").textContent=S.level?p.ic+" "+doneCount()+" / "+p.ids.length+" lessons":""};
+const goHome=()=>{if(location.hash==="#home"||!location.hash)route();else location.hash="#home"};
 const weakCount=()=>Object.keys(S.weak).length;
 function markWeak(word,lesson){const k=word.toLowerCase();S.weak[k]={c:((S.weak[k]&&S.weak[k].c)||0)+1,l:lesson}}
 function markGood(word){const k=word.toLowerCase();if(S.weak[k]){S.weak[k].c--;if(S.weak[k].c<=0)delete S.weak[k]}}
@@ -1196,13 +1702,13 @@ function analyze(given,it){
  if(g.includes(" ")&&a.includes(" ")&&g.split(" ").sort().join(" ")===a.split(" ").sort().join(" "))
   return{ok:false,level:"almost",why:"The words are right, but the order is wrong."};
  if(stem(g)===stem(a))return{ok:false,level:"almost",why:it.kind==="gap"?"Right word, but the wrong form for this sentence. Look at the words around the gap.":"Right word, but a different form. Write the basic form of the word."};
- const d=lev(g,a);if(d<=Math.max(1,Math.round(a.length*0.25)))return{ok:false,level:"almost",why:"Almost! Only the spelling is wrong. You wrote “"+esc(raw)+"”."};
+ const d=lev(g,a);if(a.length>2&&d<=Math.max(1,Math.round(a.length*0.25)))return{ok:false,level:"almost",why:"Almost! Only the spelling is wrong. You wrote “"+esc(raw)+"”."};
  if(a.includes(" ")){const aw=a.split(" "),gw=g.split(" ");
   if(gw.every(x=>aw.includes(x))&&gw.length<aw.length)return{ok:false,level:"almost",why:"Good start, but some words are missing. The answer is a phrase (more than one word)."};
   if(aw.every(x=>gw.includes(x))&&gw.length>aw.length)return{ok:false,level:"almost",why:"You have the right words, plus extra words. Remove the extra words."}}
  else if(g.includes(" ")&&g.split(" ").includes(a))return{ok:false,level:"almost",why:"The right word is in your answer, but you wrote extra words. Write only one word."};
  const other=findKnown(g);
- if(other&&norm(other.w)!==a){const from=other.l!==it.l?" (Lesson "+other.l+")":"";
+ if(other&&norm(other.w)!==a){const from=other.l!==it.l?" ("+progOf(other.l).name+" lesson "+lnum(other.l)+")":"";
   return{ok:false,level:"bad",why:"“"+esc(other.w)+"”"+from+" means “"+esc(other.d)+"”. But here we need a word that means “"+esc(it.def)+"”."}}
  /* misspelled other lesson word? */
  const near=it.lessonWords?it.lessonWords.find(w=>norm(w)!==a&&lev(g,norm(w))<=Math.max(1,Math.round(w.length*0.25))):null;
@@ -1270,12 +1776,12 @@ function speakFeedback(text,L){
 /* ================= ROUTER ================= */
 const TABS=[["home","🏠","Home"],["lessons","📚","Lessons"],["words","🔤","Words"],["practice","💪","Practice"],["more","☰","More"]];
 function route(){const hsh=(location.hash||"#home").slice(1);const [page,arg]=hsh.split("-");
- const tabOf={lesson:"lessons",send:"more",backup:"more",help:"more"}[page]||page;
+ const tabOf={lesson:"lessons",send:"more",backup:"more",help:"more",level:"more",test:"more"}[page]||page;
  const wc=weakCount();
  document.getElementById("tabs").replaceChildren(...TABS.map(([k,ic,t])=>h("a",{href:"#"+k,cls:k===tabOf?"on":null},h("span",{cls:"ic"},ic),k==="practice"&&wc?h("span",{cls:"badge",text:String(wc)}):null,t)));
- document.getElementById("toppill").textContent=doneCount()+" / "+N+" lessons";
+ setPill();
  const v=document.getElementById("view");v.replaceChildren();COACH=null;try{speechSynthesis.cancel()}catch(e){}
- const fn={home:Home,lessons:Lessons,lesson:()=>Lesson(Math.min(N,Math.max(1,parseInt(arg)||1)),arg&&arg.includes(".")?+arg.split(".")[1]:0),words:Words,practice:Practice,weak:Practice,more:More,send:()=>Send(+arg||current()),backup:Backup,help:Help}[page]||Home;
+ const fn={home:Home,lessons:()=>Lessons(arg),level:Level,test:Test,lesson:()=>Lesson(Math.min(N,Math.max(1,parseInt(arg)||1)),arg&&arg.includes(".")?+arg.split(".")[1]:0),words:Words,practice:Practice,weak:Practice,more:More,send:()=>Send(+arg||current()),backup:Backup,help:Help}[page]||Home;
  v.append(fn());window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 
@@ -1284,38 +1790,95 @@ function Home(){
  if(!S.name){const i=h("input",{type:"text",dir:"auto",placeholder:"Your name",autocomplete:"given-name"});
   const go=()=>{const v=i.value.trim();if(v){S.name=v;save();route()}};i.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
   return h("div",null,coach("Hello! 👋 I'm <b>Sam</b>, your English teacher. I will help you every day. What's your name?",{big:true,acts:[h("div",{cls:"row"},h("div",{style:"flex:1;min-width:160px"},i),h("button",{cls:"primary",onclick:go},"OK"))]}))}
+ if(!S.level)return Test();
  if(!S.toured)return Tour();
- const dc=doneCount(),cur=current(),L=LESSONS[cur-1],day=today(),wc=weakCount();
- const doneToday=lessonDoneToday();const allDone=dc===N;
+ const p=P(),dc=doneCount(),cur=current(),L=LESSONS[cur-1],day=today(),wc=weakCount();
+ const doneToday=lessonDoneToday();const allDone=dc===p.ids.length;const ln=lnum(cur);
+ const nxt=PROGRAMS[PORDER[PORDER.indexOf(p.k)+1]];
  let msg;
- if(allDone)msg="Wow, "+esc(firstName())+"! You finished <b>all 60 lessons</b>. 🎉 Now practice your difficult words and repeat any lesson you like.";
- else if(doneToday)msg="Great work today, "+esc(firstName())+"! ✅ You finished <b>Lesson "+doneToday+"</b>. Do the listening, and come back tomorrow for Lesson "+cur+".";
+ if(allDone)msg="Wow, "+esc(firstName())+"! You finished <b>all "+p.ids.length+" lessons</b> of the <b>"+p.name+"</b> program. 🎉 "+(nxt?"You are ready for the <b>"+nxt.name+"</b> program!":"Now practice your difficult words and repeat any lesson you like.");
+ else if(doneToday)msg="Great work today, "+esc(firstName())+"! ✅ You finished <b>Lesson "+lnum(doneToday)+"</b>. Do the listening, and come back tomorrow for Lesson "+ln+".";
  else{const started=S.res[cur]&&Object.keys(S.res[cur]).length;
-  msg="Hi "+esc(firstName())+"! "+(started?"Let's finish":"Today we learn")+" <b>Lesson "+cur+": "+esc(L.t)+"</b>. It takes about 40 minutes. "+(wc&&!day.prac?"First, a quick practice of your difficult words. Then the lesson.":"Press the big green button to start.")}
+  msg="Hi "+esc(firstName())+"! "+(started?"Let's finish":"Today we learn")+" <b>Lesson "+ln+": "+esc(L.t)+"</b>. It takes about 40 minutes. "+(wc&&!day.prac?"First, a quick practice of your difficult words. Then the lesson.":"Press the big green button to start.")}
+ const beg=p.k==="beg";
  const steps=[];
  if(wc)steps.push({t:"Practice difficult words",s:"5 minutes · "+wc+" words to review",done:day.prac,go:"#practice"});
- steps.push({t:"Lesson "+cur+": "+L.t,s:"30 minutes · 12 new words + exercises",done:!!doneToday,go:"#lesson-"+cur});
- steps.push({t:"Listening",s:"15 minutes · BBC 6 Minute English",done:day.listen,go:null,listen:true});
+ steps.push({t:"Lesson "+ln+": "+L.t,s:"30 minutes · "+L.w.length+" new words + exercises",done:!!doneToday,go:"#lesson-"+cur});
+ steps.push(beg?{t:"Listening",s:"10 minutes · listen to your words again and repeat them",done:day.listen,go:null,listen:true}:
+  {t:"Listening",s:"15 minutes · BBC 6 Minute English",done:day.listen,go:null,listen:true});
  const nextIdx=steps.findIndex(x=>!x.done);
  const plan=h("div",{cls:"plan"},...steps.map((x,i)=>{
   const el=h(x.go?"a":"div",{cls:"step"+(x.done?" done":"")+(i===nextIdx?" next":""),href:x.go||null},
    h("span",{cls:"n"},x.done?"✓":String(i+1)),h("span",{cls:"t"},h("b",null,x.t),h("span",null,x.s)),
    x.listen?null:h("span",{cls:"go"},"›"));
-  if(x.listen){el.addEventListener("click",()=>{window.open("https://www.bbc.co.uk/learningenglish/english/features/6-minute-english","_blank");day.listen=true;save();setTimeout(route,300)});
-   el.title="Open BBC 6 Minute English"}
+  if(x.listen){el.addEventListener("click",()=>{day.listen=true;save();
+    if(beg){location.hash="#words";return}
+    window.open("https://www.bbc.co.uk/learningenglish/english/features/6-minute-english","_blank");setTimeout(route,300)});
+   el.title=beg?"Open your word bank":"Open BBC 6 Minute English"}
   return el}));
- const startBtn=allDone?h("button",{cls:"primary big",onclick:()=>location.hash="#practice"},"💪 Practice my words"):
-  h("button",{cls:"primary big",onclick:()=>location.hash=(wc&&!day.prac&&!doneToday)?"#practice":"#lesson-"+cur},doneToday?"Open Lesson "+cur+" (tomorrow's lesson)":(wc&&!day.prac?"▶ Start: practice, then lesson":"▶ Start Lesson "+cur));
- const learned=LESSONS.reduce((a,l,i)=>a+(isDone(i+1)?l.w.length:0),0);
+ const startBtn=allDone?(nxt?h("button",{cls:"primary big",onclick:()=>{S.level=nxt.k;save();route()}},nxt.ic+" Start the "+nxt.name+" program"):h("button",{cls:"primary big",onclick:()=>location.hash="#practice"},"💪 Practice my words")):
+  h("button",{cls:"primary big",onclick:()=>location.hash=(wc&&!day.prac&&!doneToday)?"#practice":"#lesson-"+cur},doneToday?"Open Lesson "+ln+" (tomorrow's lesson)":(wc&&!day.prac?"▶ Start: practice, then lesson":"▶ Start Lesson "+ln));
+ const learned=p.ids.reduce((a,i)=>a+(isDone(i)?LESSONS[i-1].w.length:0),0);
  return h("div",null,coach(msg,{big:true}),
   h("div",{cls:"card"},h("h2",null,"📅 Today's plan"),plan,h("div",{style:"margin-top:12px"},startBtn)),
-  h("div",{cls:"card"},h("div",{cls:"row"},h("b",null,"Your progress"),h("span",{cls:"spacer"}),h("span",{cls:"muted small"},dc+" of "+N+" lessons")),
-   h("div",{cls:"bar"},h("i",{style:"width:"+Math.round(dc/N*100)+"%"})),
+  h("div",{cls:"card"},h("div",{cls:"row"},h("b",null,"Your program: "+p.ic+" "+p.name),h("span",{cls:"muted small"},p.lvl),h("span",{cls:"spacer"}),h("a",{href:"#level",cls:"small"},"Change")),
+   h("div",{cls:"row",style:"margin-top:8px"},h("b",null,"Your progress"),h("span",{cls:"spacer"}),h("span",{cls:"muted small"},dc+" of "+p.ids.length+" lessons")),
+   h("div",{cls:"bar"},h("i",{style:"width:"+Math.round(dc/p.ids.length*100)+"%"})),
    h("div",{cls:"stats",style:"margin-top:10px"},h("div",{cls:"stat"},h("b",null,String(dc)),"lessons"),h("div",{cls:"stat"},h("b",null,String(learned)),"words learned"),h("div",{cls:"stat"},h("b",null,String(wc)),"to review"))))}
+
+/* ================= LEVEL TEST ================= */
+function Test(){
+ const wrap=h("div");let part=0;const score=[0,0,0];
+ function intro(){
+  wrap.replaceChildren(coach((!S.level?"Now let's find your level, "+esc(firstName())+"! ":"")+"This is a short <b>level test</b>. It has 3 parts and takes about <b>10 minutes</b>. Choose one answer for each question. <b>Don't guess!</b> If you don't know, choose <b>“I don't know”</b>.",{big:true}),
+   h("div",{cls:"card"},
+    h("p",{dir:"rtl",style:"margin-top:0;text-align:right;font-size:16px",html:"اختبار صغير باش نعرفو المستوى ديالك. إلا ما عرفتيش الجواب، ختار <bdi dir=\"ltr\">“I don't know”</bdi>."}),
+    h("button",{cls:"primary big",onclick:()=>page(0)},"▶ Start the test"),
+    h("div",{cls:"navrow",style:"flex-direction:column"},
+     h("button",{onclick:()=>finish("beg",true)},"🌱 I am a total beginner. Skip the test."),
+     S.level?h("button",{onclick:()=>location.hash="#level"},"← Back"):null)));window.scrollTo(0,0)}
+ function page(i){part=i;const T=TEST[i];const ans=T.qs.map(()=>null);
+  const c=h("div",{cls:"card"},h("span",{cls:"tag"},"Part "+(i+1)+" of 3"),h("h2",null,T.t));
+  T.qs.forEach((q,qi)=>{const btns=[];const row=h("div",{cls:"opts"});
+   [...q[1],"I don't know"].forEach((o,oi)=>{const b=h("button",{type:"button",cls:"opt"+(oi===q[1].length?" idk":""),onclick:()=>{ans[qi]=oi;btns.forEach((x,j)=>x.classList.toggle("on",j===oi));msg.textContent=""}},o);btns.push(b);row.append(b)});
+   c.append(h("div",{cls:"q"},h("div",{cls:"prompt"},h("span",{cls:"num"},(qi+1)+"."),q[0]+" ",sp(q[0].replace(/_+/g,"…"),"🔊")),row))});
+  const msg=h("p",{cls:"tip",style:"color:var(--gold);font-weight:700"});
+  c.append(msg,h("div",{style:"margin-top:12px"},h("button",{cls:"primary big",onclick:()=>{
+   if(ans.some(x=>x===null)){msg.textContent="Please answer all the questions. If you don't know, choose “I don't know”.";return}
+   score[i]=ans.filter((x,qi)=>x===T.qs[qi][2]).length;
+   if(i===0&&score[0]<7)return finish("beg");
+   if(i===1&&score[1]<6)return finish("int");
+   if(i===2)return finish(score[2]>=6?"adv":"int");
+   page(i+1)}},i<2?"Next part →":"✓ See my result")));
+  wrap.replaceChildren(coach(T.c),c);window.scrollTo(0,0)}
+ function finish(lv,skipped){const p=PROGRAMS[lv],n=part+1,tot=score.slice(0,n).reduce((a,b)=>a+b,0);
+  if(!skipped){S.placed={lv,score:tot,of:n*10,parts:score.slice(0,n),d:TODAY()};save()}
+  const c=coach(skipped?"No problem! We start with the <b>🌱 Beginner</b> program. Step by step, you will learn a lot. 💪":
+   "Test finished! 🎉 Your score: <b>"+tot+" / "+n*10+"</b>. Your level: <b>"+p.ic+" "+p.name+" ("+p.lvl+")</b>. This is your program.",{big:true});
+  setTimeout(()=>c.mood("happy"),200);
+  wrap.replaceChildren(c,h("div",{cls:"card"},h("h2",null,p.ic+" "+p.name+" program"),h("p",null,p.d),h("p",{cls:"muted small"},p.ids.length+" lessons · one lesson a day"),
+   skipped?null:h("div",{cls:"muted small",style:"margin-bottom:10px"},...score.slice(0,n).map((x,j)=>h("div",null,"Part "+(j+1)+": "+x+" / 10"))),
+   h("button",{cls:"primary big",onclick:()=>{S.level=lv;save();goHome()}},"▶ Start the "+p.name+" program"),
+   h("div",{style:"margin-top:8px"},h("button",{onclick:()=>{if(!S.level){S.level=lv;save()}location.hash="#level"}},"Choose another program"))));window.scrollTo(0,0)}
+ intro();return wrap}
+
+/* ================= LEVEL / PROGRAMS ================= */
+function Level(){
+ const cards=PORDER.map(k=>{const p=PROGRAMS[k],dc=doneCount(p),mine=S.level===k;
+  return h("div",{cls:"card"},h("div",{cls:"row"},h("span",{style:"font-size:30px"},p.ic),h("div",{style:"flex:1"},h("h2",{style:"margin:0"},p.name),h("span",{cls:"muted small"},p.lvl+" · "+p.ids.length+" lessons")),mine?h("span",{cls:"tag"},"My program"):null),
+   h("p",{cls:"muted"},p.d),
+   h("div",{cls:"bar"},h("i",{style:"width:"+Math.round(dc/p.ids.length*100)+"%"})),
+   h("div",{cls:"row",style:"margin-top:10px"},h("span",{cls:"muted small"},dc+" of "+p.ids.length+" lessons done"),h("span",{cls:"spacer"}),
+    h("a",{href:"#lessons-"+k,cls:"small"},"See the lessons"),
+    mine?null:h("button",{cls:"primary sm",onclick:()=>{S.level=k;save();location.hash="#home"}},"Choose")))});
+ const pl=S.placed?"Your test result: <b>"+S.placed.score+" / "+(S.placed.of||30)+"</b> → <b>"+PROGRAMS[S.placed.lv].name+"</b>. ":"";
+ return h("div",null,coach(pl+"There are <b>3 programs</b>, and each one has different lessons. Choose your program, or take the level test again. You never lose your progress."),
+  ...cards,h("div",{cls:"card"},h("button",{cls:"primary big",onclick:()=>location.hash="#test"},"🎯 Take the level test again")))}
 
 function Tour(){
  const pages=[
   "Nice to meet you, <b>"+esc(firstName())+"</b>! Let me show you how this app works. It's easy. 🙂",
+  "You are in the <b>"+P().ic+" "+P().name+"</b> program. It has <b>"+P().ids.length+" lessons</b>. You can change your program in <b>☰ More</b>.",
   "<b>Every day you do one lesson.</b> A lesson has 12 new words. You listen, you repeat, and you do exercises.",
   "<b>I check every answer.</b> If you make a mistake, I tell you <b>why</b> it is wrong and give you the correct answer.",
   "Words you get wrong go to <b>💪 Practice</b>. Practice them for 5 minutes every day, and they will go away.",
@@ -1328,24 +1891,30 @@ function Tour(){
  draw();return wrap}
 
 /* ================= LESSON LIST ================= */
-function Lessons(){
- const cur=current();const wrap=h("div",null,coach("Here are all <b>60 lessons</b>. <b>✓ Green</b> = finished. <b>Yellow</b> = your lesson now. You can open any lesson to repeat it."));
- PHASES.forEach(p=>{const c=h("div",{cls:"card"},h("span",{cls:"tag"},"Phase "+p.n),h("h2",null,p.t));
-  for(let n=p.from;n<=p.to;n++){
-   if((n-1)%5===0)c.append(h("div",{cls:"week"},"Week "+weekOf(n)));
+function Lessons(arg){
+ const p=PROGRAMS[arg]||P(),mine=p===P(),cur=current(p);
+ const tabs=h("div",{cls:"prog",style:"margin-top:0"},...PORDER.map(k=>{const q=PROGRAMS[k];
+  return h("button",{type:"button",cls:q===p?"on":(doneCount(q)===q.ids.length?"done":null),onclick:()=>location.hash="#lessons-"+k},h("span",{cls:"i"},q.ic),q.name)}));
+ const wrap=h("div",null,coach(mine?"This is your program: <b>"+p.ic+" "+p.name+"</b> ("+p.ids.length+" lessons). <b>✓ Green</b> = finished. <b>Yellow</b> = your lesson now. You can open any lesson to repeat it.":
+   "These are the lessons of the <b>"+p.ic+" "+p.name+"</b> program. Your program now is <b>"+P().ic+" "+P().name+"</b>. You can open these lessons, or make this your program."),
+  h("div",{cls:"card"},tabs,mine?null:h("div",{style:"margin-top:10px"},h("button",{cls:"primary",onclick:()=>{S.level=p.k;save();route()}},"✓ Make "+p.name+" my program"))));
+ p.parts.forEach((part,pi)=>{const c=h("div",{cls:"card"},h("span",{cls:"tag"},p.name+" · Part "+(pi+1)),h("h2",null,part.t));
+  part.ids.forEach(n=>{const k=lnum(n);
+   if((k-1)%5===0)c.append(h("div",{cls:"week"},"Week "+weekOf(n)));
    const r=S.res[n]||{};
    c.append(h("a",{href:"#lesson-"+n,cls:"lrow"+(isDone(n)?" done":"")+(n===cur&&!isDone(n)?" cur":""),id:n===cur?"curlesson":null},
-    h("span",{cls:"num"},isDone(n)?"✓":String(n)),h("span",{style:"flex:1"},LESSONS[n-1].t),
-    isDone(n)?h("span",{cls:"muted small",text:r.ex1+" · "+r.ex2}):(n===cur?h("span",{cls:"tag gold"},"Now"):null)))}
+    h("span",{cls:"num"},isDone(n)?"✓":String(k)),h("span",{style:"flex:1"},LESSONS[n-1].t),
+    isDone(n)?h("span",{cls:"muted small",text:r.ex1+" · "+r.ex2}):(n===cur?h("span",{cls:"tag gold"},mine?"Now":"Next"):null)))});
   wrap.append(c)});
- setTimeout(()=>{const e=document.getElementById("curlesson");if(e&&cur>3)e.scrollIntoView({block:"center"})},50);
+ setTimeout(()=>{const e=document.getElementById("curlesson");if(e&&lnum(cur)>3)e.scrollIntoView({block:"center"})},50);
  return wrap}
 
 /* ================= LESSON ================= */
 function reviewItems(n){
- const out=[],used=new Set();const add=x=>{const k=x.w.toLowerCase();if(!used.has(k)&&x.l<n){used.add(k);out.push(x)}};
- Object.entries(S.weak).sort((a,b)=>b[1].c-a[1].c).slice(0,3).forEach(([k])=>WMAP[k]&&add(WMAP[k]));
- [1,3,7].forEach(back=>{const m=n-back;if(m<1)return;const ws=LESSONS[m-1].w;
+ const out=[],used=new Set();const add=x=>{const k=x.w.toLowerCase();if(!used.has(k)&&x.l!==n){used.add(k);out.push(x)}};
+ Object.entries(S.weak).sort((a,b)=>b[1].c-a[1].c).slice(0,3).forEach(([k])=>{const x=wget(k);if(x)add(x)});
+ const ids=progOf(n).ids,pos=ids.indexOf(n);
+ [1,3,7].forEach(back=>{const m=ids[pos-back];if(!m)return;const ws=LESSONS[m-1].w;
   [(n*3)%ws.length,(n*3+4)%ws.length].forEach(i=>add({w:ws[i][0],d:ws[i][1],e:ws[i][2],from:ws[i][3],l:m}))});
  return out.slice(0,6)}
 const hintOf=w=>{const x=w.trim();const parts=x.split(" ");return "It starts with “"+x[0]+"”"+(parts.length>1?" · "+parts.length+" words":" · "+x.length+" letters")};
@@ -1353,7 +1922,7 @@ function gapPrompt(w){const re=new RegExp(w[0].replace(/[.*+?^${}()|[\]\\]/g,"\\
  if(!m)return{node:h("span",{text:w[2]}),answer:w[0]};
  const i=m.index;return{node:h("span",null,w[2].slice(0,i),h("span",{cls:"blank"}," "),w[2].slice(i+m[0].length)),answer:m[0]}}
 function Lesson(n,startStep){
- const L=LESSONS[n-1],ph=phaseOf(n);S.res[n]=S.res[n]||{};const R=S.res[n];
+ const L=LESSONS[n-1],pg=progOf(n),k=lnum(n),nx=nextIn(n),pv=prevIn(n);S.res[n]=S.res[n]||{};const R=S.res[n];
  const rev=reviewItems(n);const lw=L.w.map(w=>w[0]);
  const STEPS=[];if(rev.length)STEPS.push(["rev","🔁","Review"]);
  STEPS.push(["words","📖","Words"],["ex1","✏️","Exercise 1"],["ex2","🧩","Exercise 2"],["speak","🗣️","Speaking"],["end","🏁","Finish"]);
@@ -1375,7 +1944,7 @@ function Lesson(n,startStep){
   if(i<STEPS.length-1)nav.append(h("button",{type:"button",cls:"primary",onclick:()=>go(i+1)},"Next: "+STEPS[i+1][2]+" →"));
   body.append(nav);window.scrollTo(0,0)}
  function endCoach(){const ok=isDone(n);
-  if(ok){const c=coach("🎉 Well done, "+esc(firstName())+"! You finished <b>Lesson "+n+"</b>. "+(n<N?"Tomorrow: <b>Lesson "+(n+1)+"</b>.":"That was the last lesson!")+" If you want a full correction of your speaking, send your answers to your teacher.");setTimeout(()=>c.mood("happy"),200);return c}
+  if(ok){const c=coach("🎉 Well done, "+esc(firstName())+"! You finished <b>Lesson "+k+"</b>. "+(nx?"Tomorrow: <b>Lesson "+(k+1)+"</b>.":"That was the last lesson of the "+pg.name+" program!")+" If you want a full correction of your speaking, send your answers to your teacher.");setTimeout(()=>c.mood("happy"),200);return c}
   const miss=[!R.ex1&&"Exercise 1",!R.ex2&&"Exercise 2"].filter(Boolean);
   return coach("Almost there! You still need to check <b>"+miss.join("</b> and <b>")+"</b>. Press <b>✓ Check my answers</b> in each exercise.")}
  function render(k){
@@ -1407,39 +1976,41 @@ function Lesson(n,startStep){
   if(k==="end"){const ok=isDone(n);
    const mk=(t,v)=>h("div",{cls:"wl"},h("span",{style:"flex:1"},t),h("b",null,v||"—"));
    const mis=[...(R.mis1||[]),...(R.mis2||[])];
-   return h("div",{cls:"card"},h("h2",null,ok?"🏁 Lesson "+n+" finished":"🏁 Not finished yet"),
+   return h("div",{cls:"card"},h("h2",null,ok?"🏁 Lesson "+k+" finished":"🏁 Not finished yet"),
     rev.length?mk("🔁 Review",R.rev):null,mk("✏️ Exercise 1",R.ex1),mk("🧩 Exercise 2",R.ex2),mk("🗣️ Speaking",R.speak?"written":null),
     mis.length?h("div",{style:"margin-top:10px"},h("b",null,"Words to remember:"),h("div",null,...[...new Set(mis.map(x=>x[1]))].map(w=>h("span",{cls:"chip",text:w})))):null,
     h("div",{cls:"navrow",style:"flex-direction:column"},
      h("button",{cls:"primary big",onclick:()=>location.hash="#send-"+n},"📤 Send my answers to my teacher"),
-     n<N&&ok?h("button",{onclick:()=>location.hash="#lesson-"+(n+1)},"Lesson "+(n+1)+" →"):null,
+     nx&&ok?h("button",{onclick:()=>location.hash="#lesson-"+nx},"Lesson "+(k+1)+" →"):null,
      h("button",{onclick:()=>location.hash="#home"},"🏠 Back to Home")))}
  }
- function fin(){if(isDone(n)&&!R.at){R.at=TODAY();setTimeout(()=>{document.getElementById("toppill").textContent=doneCount()+" / "+N+" lessons"},0)}save()}
- const head=h("div",{cls:"card",style:"padding-bottom:10px"},h("div",{cls:"row"},h("span",{cls:"tag"},"Lesson "+n),h("span",{cls:"muted small"},"Phase "+ph.n+" · Week "+weekOf(n)),h("span",{cls:"spacer"}),
-   n>1?h("button",{cls:"sm",onclick:()=>location.hash="#lesson-"+(n-1)},"‹ "+(n-1)):null,n<N?h("button",{cls:"sm",onclick:()=>location.hash="#lesson-"+(n+1)},(n+1)+" ›"):null),
+ function fin(){if(isDone(n)&&!R.at){R.at=TODAY();setTimeout(setPill,0)}save()}
+ const head=h("div",{cls:"card",style:"padding-bottom:10px"},h("div",{cls:"row"},h("span",{cls:"tag"},"Lesson "+k),h("span",{cls:"muted small"},pg.ic+" "+pg.name+" · Week "+weekOf(n)),h("span",{cls:"spacer"}),
+   pv?h("button",{cls:"sm",onclick:()=>location.hash="#lesson-"+pv},"‹ "+(k-1)):null,nx?h("button",{cls:"sm",onclick:()=>location.hash="#lesson-"+nx},(k+1)+" ›"):null),
   h("h1",null,L.t),prog);
  const wrap=h("div",null,head,top,body);go(step);return wrap}
 
 /* ================= WORDS ================= */
 function Words(){
  let all=false;const list=h("div");const q=h("input",{type:"search",placeholder:"🔎 Search a word or a meaning"});
- const toggle=h("button",{cls:"sm"},"Show all 720 words");const count=h("span",{cls:"muted small"});
- function draw(){const cur=current();const t=norm(q.value);list.replaceChildren();
-  const arr=ALLW.filter(x=>(all||x.l<=cur)&&(!t||norm(x.w).includes(t)||norm(x.d).includes(t)));
-  arr.slice(0,400).forEach(x=>list.append(h("div",{cls:"wl"},sp(x.w),h("span",{cls:"w",text:x.w}),h("span",{cls:"d",text:x.d}),h("a",{href:"#lesson-"+x.l,cls:"muted small"},"L"+x.l))));
+ const allTxt="Show all "+ALLW.length+" words";
+ const toggle=h("button",{cls:"sm"},allTxt);const count=h("span",{cls:"muted small"});
+ const p=P(),vis=new Set(p.ids.slice(0,p.ids.indexOf(current())+1));
+ function draw(){const t=norm(q.value);list.replaceChildren();
+  const arr=ALLW.filter(x=>(all||vis.has(x.l))&&(!t||norm(x.w).includes(t)||norm(x.d).includes(t)));
+  arr.slice(0,400).forEach(x=>list.append(h("div",{cls:"wl"},sp(x.w),h("span",{cls:"w",text:x.w}),h("span",{cls:"d",text:x.d}),h("a",{href:"#lesson-"+x.l,cls:"muted small"},progOf(x.l).ic+" L"+lnum(x.l)))));
   count.textContent=arr.length+" words";
   if(!arr.length)list.append(h("p",{cls:"muted"},"No words found."))}
- q.addEventListener("input",draw);toggle.addEventListener("click",()=>{all=!all;toggle.textContent=all?"Only my words":"Show all 720 words";draw()});
+ q.addEventListener("input",draw);toggle.addEventListener("click",()=>{all=!all;toggle.textContent=all?"Only my words":allTxt;draw()});
  draw();
  return h("div",null,coach("This is your <b>word bank</b>: all the words from your lessons. Press 🔊 to listen, or search for a word."),
   h("div",{cls:"card"},h("div",{cls:"row"},h("div",{style:"flex:1;min-width:180px"},q),toggle),h("div",{style:"margin:6px 0"},count),list))}
 
 /* ================= PRACTICE (difficult words) ================= */
 function Practice(){
- const ks=Object.entries(S.weak).sort((a,b)=>b[1].c-a[1].c).map(([k])=>WMAP[k]).filter(Boolean);
+ const ks=Object.entries(S.weak).sort((a,b)=>b[1].c-a[1].c).map(([k])=>wget(k)).filter(Boolean);
  if(!ks.length){const c=coach("You have <b>no difficult words</b> now. 👏 When you make a mistake in an exercise, the word comes here so you can practice it.");setTimeout(()=>c.mood("happy"),200);
-  return h("div",null,c,h("div",{cls:"card"},h("button",{cls:"primary big",onclick:()=>location.hash="#lesson-"+current()},"Go to Lesson "+current()+" →")))}
+  return h("div",null,c,h("div",{cls:"card"},h("button",{cls:"primary big",onclick:()=>location.hash="#lesson-"+current()},"Go to Lesson "+lnum(current())+" →")))}
  const pick=ks.slice(0,10);
  return h("div",null,coach("These are words you got wrong before. Write the word for each meaning. <b>Each correct answer</b> helps remove the word from this list."),
   h("div",{cls:"card"},h("h2",null,"💪 Practice ("+pick.length+" words)"),
@@ -1452,6 +2023,7 @@ function Practice(){
 function More(){
  return h("div",null,coach("Here you can <b>send your answers</b> to your teacher, save a <b>backup</b> of your progress, or watch the tour again."),
   h("div",{cls:"card menu"},
+   h("a",{href:"#level"},h("span",{cls:"ic"},"🎯"),h("span",null,"My level and program",h("span",{cls:"d",text:P().ic+" "+P().name+" · change program or take the level test again"}))),
    h("a",{href:"#send-"+current()},h("span",{cls:"ic"},"📤"),h("span",null,"Send answers to my teacher",h("span",{cls:"d"},"Copy a clean summary and paste it in the chat"))),
    h("a",{href:"#backup"},h("span",{cls:"ic"},"💾"),h("span",null,"Backup my progress",h("span",{cls:"d"},"Move your progress to another phone or computer"))),
    h("a",{href:"#help"},h("span",{cls:"ic"},"❓"),h("span",null,"How the app works",h("span",{cls:"d"},"Watch Sam's tour again"))),
@@ -1461,10 +2033,10 @@ function Help(){S.toured=false;save();location.hash="#home";return h("div")}
 
 /* ================= SEND ================= */
 function Send(n){
- const sel=h("select");for(let i=1;i<=N;i++)sel.append(h("option",{value:i,selected:i===n?"selected":null},"Lesson "+i+": "+LESSONS[i-1].t));
+ const sel=h("select");PORDER.forEach(k=>{const p=PROGRAMS[k],g=h("optgroup",{label:p.ic+" "+p.name});p.ids.forEach(i=>g.append(h("option",{value:i,selected:i===n?"selected":null},"Lesson "+lnum(i)+": "+LESSONS[i-1].t)));sel.append(g)});
  const out=h("textarea",{style:"min-height:280px;margin-top:10px;font-size:15px",readonly:"readonly",dir:"auto"});const msg=h("span",{cls:"muted"});
  function build(){const m=+sel.value,L=LESSONS[m-1],R=S.res[m]||{};const ln=[];
-  ln.push("📘 Lesson "+m+": "+L.t+(S.name?" — "+S.name:""),"");
+  ln.push("📘 "+progOf(m).name+" · Lesson "+lnum(m)+": "+L.t+(S.name?" — "+S.name:""),"");
   ln.push("📊 Results");if(R.rev)ln.push("• Review: "+R.rev);ln.push("• Exercise 1 (meaning → word): "+(R.ex1||"not checked"),"• Exercise 2 (complete the sentence): "+(R.ex2||"not checked"));
   const mis=[...(R.mis1||[]),...(R.mis2||[])];
   if(mis.length){ln.push("","❌ My mistakes");mis.forEach(x=>ln.push("• I wrote: "+x[0]+"  →  correct: "+x[1]))}
