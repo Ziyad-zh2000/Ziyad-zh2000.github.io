@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#1f6f5c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="English">
+<meta name="apple-mobile-web-app-title" content="Learn English">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<title>English Vocabulary</title>
+<title>Learn English Today</title>
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--muted:#6a7180;--line:#e4e0d6;--accent:#1f6f5c;--accent-2:#2a8f76;--accent-soft:#e3f1ec;--warn:#b4462f;--warn-soft:#f8e6e1;--gold:#a87b22;--gold-soft:#f6eedb;--bubble:#ffffff}
 @media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1d222b;--ink:#e8eaee;--muted:#9aa2b1;--line:#2d3440;--accent:#5cc4a6;--accent-2:#48b393;--accent-soft:#1c3a33;--warn:#f08a74;--warn-soft:#3b231e;--gold:#e0b65a;--gold-soft:#3a3120;--bubble:#262d38}}
@@ -181,6 +181,20 @@ select{font-family:inherit;font-size:15px;padding:8px 10px;border-radius:12px;bo
 .opt{border-radius:12px;padding:8px 12px;font-size:15.5px;font-weight:600}
 .opt.idk{color:var(--muted);font-weight:500}
 .opt.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.step.locked{opacity:.6;cursor:default}
+.lrow.locked{opacity:.55}
+.lrow.quiz{background:var(--bg);border-radius:12px;margin:4px 0}
+.lrow.quiz.cur{background:var(--gold-soft)}
+.essayinfo{margin-top:6px}.essayinfo .ok{color:var(--accent)}
+.cert{max-width:760px;margin:14px auto;padding:10px;border-radius:18px;background:linear-gradient(135deg,#1f6f5c,#e8a33d,#2a8f76,#a87b22)}
+.cert-in{background:#fffdf7;color:#1d2433;border-radius:12px;padding:30px 26px;text-align:center;border:2px dashed #e8a33d}
+.cert-top{font-size:46px}.cert-t{font-size:30px;font-weight:800;color:#1f6f5c;letter-spacing:.5px;font-family:Georgia,serif}
+.cert-s{color:#5a6070;margin:8px 0}.cert-name{font-size:34px;font-weight:800;color:#a87b22;margin:10px 0;font-family:Georgia,serif;border-bottom:2px solid #e8a33d;display:inline-block;padding:0 20px}
+.cert-score{font-weight:700;margin:12px 0;color:#1f6f5c}
+.cert-row{display:flex;justify-content:space-around;margin:22px 0 10px}.cert-row div{display:flex;flex-direction:column;border-top:1.5px solid #ccc;padding-top:4px;min-width:150px}
+.cert-row span{font-size:13px;color:#888}
+.cert-note{font-size:12px;color:#888;margin-top:14px;font-style:italic}
+@media print{.top,.tabs,.noprint{display:none!important}body{background:#fff}.wrap{padding:0}.cert{margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (max-width:600px){
  body{font-size:16px}.wrap{padding:8px 12px calc(92px + env(safe-area-inset-bottom))}
  .coach .who{width:76px}.coach.big .who{width:104px}
@@ -193,7 +207,7 @@ select{font-family:inherit;font-size:15px;padding:8px 10px;border-radius:12px;bo
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand">English <span>Vocabulary</span></div><div class="spacer"></div><span class="pill" id="toppill"></span></div>
+  <div class="top"><div class="brand">Learn English <span>Today</span></div><div class="spacer"></div><span class="pill" id="toppill"></span></div>
   <main id="view"></main>
 </div>
 <nav class="tabs"><div class="in" id="tabs"></div></nav>
@@ -1616,7 +1630,8 @@ const TEST=[
 /* ================= STATE ================= */
 const KEY="zv_state_v1";let MEM=null;
 function load(){try{const v=localStorage.getItem(KEY);if(v)return JSON.parse(v)}catch(e){}return MEM||{res:{},sp:{},weak:{}}}
-let S=load();["res","sp","weak"].forEach(k=>{if(!S[k])S[k]={}});
+const SKEYS=["res","sp","weak","qz","mk","lv","qmis"];
+let S=load();SKEYS.forEach(k=>{if(!S[k])S[k]={}});
 function save(){MEM=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const TODAY=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 function today(){if(!S.day||S.day.d!==TODAY())S.day={d:TODAY(),prac:false,listen:false};return S.day}
@@ -1680,7 +1695,7 @@ function coach(msg,opts={}){
  const who=h("div",{cls:"who",html:SAM_SVG,title:"Tap me to listen"});
  const m=h("div",{cls:"msg",html:msg});
  const play=h("button",{cls:"sm",type:"button"},"🔊 Listen");
- const bubble=h("div",{cls:"bubble"},h("div",{cls:"row"},h("span",{cls:"name"},"Sam · your teacher"),h("span",{cls:"spacer"}),play),m,opts.acts?h("div",{cls:"acts"},opts.acts):null);
+ const bubble=h("div",{cls:"bubble"},h("div",{cls:"row"},h("span",{cls:"name"},"Ziyad · your teacher"),h("span",{cls:"spacer"}),play),m,opts.acts?h("div",{cls:"acts"},opts.acts):null);
  const el=h("div",{cls:"coach"+(opts.big?" big":"")},who,bubble);
  const talk=()=>{el.classList.add("talking");say(m.textContent,0.92,()=>el.classList.remove("talking"))};
  play.addEventListener("click",talk);who.addEventListener("click",talk);
@@ -1774,15 +1789,311 @@ function speakFeedback(text,L){
  if(!tips.length&&used.length&&words.length>=6&&!ar.length)box.append(h("div",{cls:"ok",text:"🎉 Very good answer! Now say it out loud 2 times."}));
  return box}
 
+/* ================= QUIZZES, LEVELS, FINAL TEST ================= */
+const BLOCK=10,PASS_LEVEL=45,PASS_MAKEUP=15,PASS_FINAL=0.7;
+const STOP=new Set("a an the and or but so nor in on at to of for with from by as into onto off up out over about than then if".split(" "));
+const blocksOf=p=>[0,1,2].map(b=>p.ids.slice(b*BLOCK,(b+1)*BLOCK));
+const quizDone=(p,b)=>!!(S.qz[p.k+b]&&S.qz[p.k+b].done);
+const blockDone=(p,b)=>blocksOf(p)[b].every(n=>isDone(n));
+const lvlIdx=k=>PORDER.indexOf(k);
+function lockedLesson(n){const p=progOf(n),pi=lvlIdx(p.k),mi=lvlIdx(P().k);
+ if(pi>mi)return "level";if(pi<mi)return false;
+ const b=Math.floor(p.ids.indexOf(n)/BLOCK);for(let j=0;j<b;j++)if(!quizDone(p,j))return "quiz"+j;return false}
+const levelTotal=p=>[0,1,2].reduce((a,b)=>a+((S.qz[p.k+b]||{}).score||0),0);
+function exPct(n){const R=S.res[n]||{};const f=s=>{const m=String(s||"").match(/(\d+)\s*\/\s*(\d+)/);return m?[+m[1],+m[2]]:[0,0]};const a=f(R.ex1),b=f(R.ex2);return (a[1]+b[1])?(a[0]+b[0])/(a[1]+b[1]):0}
+function weakLessons(p){const sc=p.ids.map(n=>({n,q:S.qmis[n]||0,e:exPct(n)}));
+ let w=sc.filter(x=>x.q>=2||x.e<0.7);
+ if(w.length<3)w=sc.slice().sort((a,b)=>(b.q-a.q)||(a.e-b.e)).slice(0,3);
+ w.sort((a,b)=>(b.q-a.q)||(a.e-b.e));
+ return w.slice(0,10).map(x=>x.n).sort((a,b)=>p.ids.indexOf(a)-p.ids.indexOf(b))}
+const redone=(n,since)=>{const R=S.res[n]||{};return (R.t1||0)>=since&&(R.t2||0)>=since};
+const remedLeft=p=>{const m=S.mk[p.k];return m?m.ids.filter(n=>!redone(n,m.since)):[]};
+function passLevel(p,score,how){S.lv[p.k]={passed:true,score,how,at:TODAY()};const nx=PORDER[lvlIdx(p.k)+1];
+ if(nx){S.level=nx;S.justPassed={k:p.k,score,how}}save()}
+/* called when all 3 quizzes of the level are done */
+function checkLevel(p){
+ if(S.lv[p.k]&&S.lv[p.k].passed)return "passed";
+ const m=S.mk[p.k];
+ if(m){if(m.quiz&&S.qz[m.quiz]&&S.qz[m.quiz].done){const sc=S.qz[m.quiz].score;
+   if(sc>=PASS_MAKEUP){passLevel(p,sc,"makeup");return "passed"}
+   S.mk[p.k]={round:m.round+1,ids:weakLessons(p),since:Date.now(),quiz:null,last:sc};save();return "remed"}
+  return remedLeft(p).length?"remed":"makeup"}
+ const t=levelTotal(p);
+ if(t>=PASS_LEVEL){passLevel(p,t,"quizzes");return "passed"}
+ S.mk[p.k]={round:1,ids:weakLessons(p),since:Date.now(),quiz:null};save();return "remed"}
+function stage(p){const pq=[0,1,2].find(b=>blockDone(p,b)&&!quizDone(p,b));
+ if(pq!==undefined)return{st:"quiz",b:pq};
+ if([0,1,2].every(b=>quizDone(p,b)))return{st:checkLevel(p)};
+ return{st:"lessons"}}
+
+/* ---------- question builders ---------- */
+function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const wordsOf=ids=>{const o=[];ids.forEach(l=>LESSONS[l-1].w.forEach(w=>o.push({w:w[0],d:w[1],e:w[2],l})));return o};
+const isSingle=x=>/^[a-z][a-z'-]*$/i.test(x.w)&&x.w.length>=4;
+function gapOf(x){const re=new RegExp("\\b"+x.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i");const m=x.e.match(re);
+ if(!m)return null;return{s:x.e.slice(0,m.index)+"_____"+x.e.slice(m.index+m[0].length),a:m[0]}}
+function misspell(w,r){const out=new Set(),v="aeiou";let tries=0;
+ while(out.size<3&&tries<80){tries++;const s=w.split("");const k=Math.floor(r()*4),i=1+Math.floor(r()*(s.length-2));
+  if(k===0&&/[bcdfgklmnprst]/i.test(s[i])&&s[i]!==s[i+1]&&s[i]!==s[i-1])s.splice(i,0,s[i]);
+  else if(k===1&&s[i]===s[i+1])s.splice(i,1);
+  else if(k===2&&s[i+1]&&s[i]!==s[i+1])[s[i],s[i+1]]=[s[i+1],s[i]];
+  else if(k===3&&v.includes(s[i].toLowerCase())){const c=v.replace(s[i].toLowerCase(),"");s[i]=c[Math.floor(r()*c.length)]}
+  else continue;
+  const t=s.join("");if(t.toLowerCase()!==w.toLowerCase())out.add(t)}
+ return [...out]}
+function hideLetters(w,r){let s,n,t=0;do{n=0;s=w.split("").map((c,i)=>{if(i>0&&/[a-z]/i.test(c)&&r()<0.45){n++;return "_"}return c}).join("");t++}while((n<2||n>w.length-2)&&t<30);return s}
+function mkItem(t,x,pool,r){
+ const others=n=>shuf(pool.filter(y=>norm(y.w)!==norm(x.w)&&norm(y.d)!==norm(x.d)),r).slice(0,n);
+ const it={t,w:x.w,d:x.d,e:x.e,l:x.l};
+ if(t==="lc"||t==="cw"){if(!isSingle(x))return null}
+ if(t==="mw"||t==="gq")it.o=shuf([x.w,...others(3).map(y=>y.w)],r);
+ if(t==="wm")it.o=shuf([x.d,...others(3).map(y=>y.d)],r);
+ if(t==="gq"||t==="gt"||t==="lt"){const g=gapOf(x);if(!g)return null;it.s=g.s;it.a=g.a}
+ if(t==="lc"){const m=misspell(x.w,r);if(m.length<3)return null;it.o=shuf([x.w,...m],r)}
+ if(t==="cw")it.h=hideLetters(x.w,r);
+ return it}
+function mkMC(q,r){const o=shuf(q.o.map((t,i)=>({t,ok:i===q.a})),r);return{t:"mc",q:q.q,o:o.map(x=>x.t),a:o.findIndex(x=>x.ok),x:q.x||""}}
+const usedWords=pre=>{const s=new Set();Object.keys(S.qz).forEach(k=>{if(k.startsWith(pre))(S.qz[k].items||[]).forEach(it=>it.w&&s.add(norm(it.w)))});(S.fin||[]).forEach(f=>(f.items||[]).forEach(it=>it.w&&s.add(norm(it.w))));return s};
+function pickItems(spec,pool,exclude,r,taken){const out=[];
+ const fresh=shuf(pool.filter(x=>!exclude.has(norm(x.w))),r),rest=shuf(pool.filter(x=>exclude.has(norm(x.w))),r);
+ spec.forEach(([t,n])=>{let c=0;for(const x of [...fresh,...rest]){if(c>=n)break;const k=norm(x.w);if(taken.has(k))continue;const it=mkItem(t,x,pool,r);if(it){out.push(it);taken.add(k);c++}}});
+ return out}
+const COMP={
+ beg:[[["mw",8],["wm",6],["lc",6]],[["mw",8],["wm",6],["lc",6]],[["mw",8],["wm",6],["lc",6]]],
+ int:[[["mw",6],["wm",4],["gq",4],["gt",3],["lc",2],["lt",1]],[["mw",6],["wm",4],["gq",4],["gt",3],["lc",2],["lt",1]],[["mw",6],["wm",4],["gq",4],["gt",3],["lc",2],["lt",1]]],
+ adv:[[["mw",8],["wm",6],["gq",6]],[["mw",4],["wm",3],["gq",3],["mt",4],["gt",4],["lt",2]],[["mw",2],["gq",1],["mt",2],["cw",2],["lc",1],["lt",1],["es",1]]]};
+const ESSAYS=["Describe your job or your studies. What do you like about it, and what is difficult?",
+ "Write about a problem in your city or village. How can people solve it?",
+ "Tell the story of a day you will never forget.",
+ "What are your plans for the next five years? Explain why.",
+ "Is technology making our lives better or worse? Give your opinion with examples.",
+ "Describe a person you admire, and explain why you admire him or her.",
+ "Write about the advantages and disadvantages of living in a big city.",
+ "How can young people improve their English? Give your best advice."];
+function pickEssay(r){const used=new Set();Object.values(S.qz).concat(S.fin||[]).forEach(q=>(q.items||[]).forEach(it=>it.t==="es"&&used.add(it.topic)));
+ const fresh=ESSAYS.filter(e=>!used.has(e));const list=fresh.length?fresh:ESSAYS;return list[Math.floor(r()*list.length)]}
+function buildQuiz(p,ids,spec,seed){const r=seeded(seed);const pool=wordsOf(ids);const taken=new Set();
+ const items=pickItems(spec.filter(s=>s[0]!=="es"),pool,usedWords(p.k),r,taken);
+ if(spec.some(s=>s[0]==="es"))items.push({t:"es",topic:pickEssay(r),pool:p.k});
+ return items}
+
+/* ---------- writing ---------- */
+function essayStats(text,levelKey){const lines=String(text||"").split(/\n/).map(s=>s.trim()).filter(Boolean);
+ const cnt=s=>(s.match(/[A-Za-z']+/g)||[]).filter(w=>!STOP.has(w.toLowerCase())).length;
+ const vl=lines.filter(s=>cnt(s)>=6),valid=vl.length;
+ const cap=valid?vl.filter(s=>/^[A-Z]/.test(s)).length/valid:0,dot=valid?vl.filter(s=>/[.!?]$/.test(s)).length/valid:0;
+ const t=" "+norm(text)+" ";const lw=[...new Set(wordsOf(PROGRAMS[levelKey||"adv"].ids).map(x=>norm(x.w)).filter(x=>x.length>3))];
+ const used=lw.filter(x=>t.includes(" "+x+" "));
+ const pLines=Math.min(valid,10)/10*5,pWords=used.length>=5?3:used.length>=3?2:used.length>=1?1:0,pCap=cap>=0.8?1.5:0,pDot=dot>=0.8?1.5:0;
+ const pts=Math.round((pLines+pWords+pCap+pDot)*2)/2;
+ return{lines,valid,used,cap,dot,pLines,pWords,pCap,pDot,pts,cnt}}
+function essayBox(it,val,onInput){const ta=h("textarea",{dir:"auto",style:"min-height:220px",placeholder:"Write here. Press Enter to start a new line."});ta.value=val||"";
+ const info=h("div",{cls:"essayinfo"});
+ const upd=()=>{const st=essayStats(ta.value,it.pool);const left=Math.max(0,10-st.valid);
+  const cur=ta.value.slice(0,ta.selectionStart).split("\n").pop();const cw=st.cnt(cur);
+  info.replaceChildren(h("b",{cls:left?"":"ok"},left?"✍️ Lines left: "+left:"✅ 10 lines done! You can write more."),
+   h("span",{cls:"muted small",text:" · This line: "+Math.min(cw,6)+" / 6 real words"}));onInput&&onInput(ta.value)};
+ ta.addEventListener("input",upd);ta.addEventListener("keyup",upd);ta.addEventListener("click",upd);upd();
+ return h("div",null,h("p",{style:"font-weight:700;margin:4px 0"},"📝 "+it.topic),
+  h("p",{cls:"muted small"},"Write at least 10 lines. A line counts when it has 6 real words or more (small words like \"a, the, and, in, on, to\" don't count). Start each line with a capital letter and end it with a full stop."),ta,info)}
+
+/* ---------- render / grade one item ---------- */
+const MAXP=it=>it.t==="es"?11:1;
+const rightOf=it=>it.t==="wm"?it.d:(it.t==="gt"||it.t==="lt")?it.a:it.t==="mc"?it.o[it.a]:it.w;
+function gradeItem(it,v){if(it.t==="es")return essayStats(v,it.pool).pts;
+ if(v==null||v==="")return 0;
+ if(["mw","wm","gq","lc","mc"].includes(it.t))return v===rightOf(it)?1:0;
+ return norm(v)===norm(rightOf(it))?1:0}
+const ITXT={mw:"Choose the word for this meaning:",wm:"Choose the meaning of this word:",gq:"Choose the word for the sentence:",gt:"Write the missing word:",mt:"Write the word for this meaning:",lc:"Listen and choose the right spelling:",lt:"Listen to the sentence and write the missing word:",cw:"Complete the word:",mc:"Choose the right answer:",es:"Writing:"};
+function itemPrompt(it){
+ if(it.t==="mw"||it.t==="mt")return h("span",{cls:"meaning",text:it.d});
+ if(it.t==="wm")return h("span",{cls:"meaning",text:it.w});
+ if(it.t==="gq"||it.t==="gt")return h("span",{text:it.s});
+ if(it.t==="lc")return h("span",null,sp(it.w,"🔊 Listen"),sp(it.w,"🐢 Slow",0.55));
+ if(it.t==="lt")return h("span",null,h("span",{text:it.s+" "}),sp(it.e,"🔊 Listen"),sp(it.e,"🐢",0.6));
+ if(it.t==="cw")return h("span",null,h("span",{cls:"meaning",style:"letter-spacing:3px;font-size:20px",text:it.h}),h("span",{cls:"muted small",text:"  ("+it.d+")"}));
+ if(it.t==="mc")return h("span",{cls:"meaning",text:it.q});
+ return null}
+function renderItem(it,i,val,onChange){
+ const box=h("div",{cls:"q"},h("div",{cls:"muted small"},ITXT[it.t]||""));
+ if(it.t==="es"){box.append(essayBox(it,val,onChange));return box}
+ box.append(h("div",{cls:"prompt"},h("span",{cls:"num"},(i+1)+"."),itemPrompt(it)));
+ if(it.o){const row=h("div",{cls:"opts"});const btns=[];
+  it.o.forEach(o=>{const b=h("button",{type:"button",cls:"opt"+(val===o?" on":""),onclick:()=>{onChange(o);btns.forEach(x=>x.classList.toggle("on",x===b))}},o);btns.push(b);row.append(b)});box.append(row)}
+ else{const inp=h("input",{type:"text",autocomplete:"off",autocapitalize:"off",spellcheck:"false",placeholder:"Type your answer…"});inp.value=val||"";inp.addEventListener("input",()=>onChange(inp.value));box.append(inp)}
+ return box}
+function reviewItem(it,i,val){const pts=gradeItem(it,val),ok=pts>=MAXP(it);
+ const box=h("div",{cls:"q"},h("div",{cls:"muted small"},ITXT[it.t]||""));
+ if(it.t==="es"){const st=essayStats(val,it.pool);
+  box.append(h("p",{style:"font-weight:700;margin:4px 0"},"📝 "+it.topic),h("div",{cls:"sfb",style:"white-space:pre-wrap"},val||"(empty)"),
+   h("div",{cls:"result"+(pts<7?" low":"")},h("b",null,pts+" / 11"),h("div",null,
+    h("div",null,"Lines (6+ real words): "+st.valid+" / 10 → "+st.pLines+" pts"),
+    h("div",null,"Words from your lessons: "+st.used.length+" → "+st.pWords+" pts"),
+    h("div",null,"Capital letters: "+st.pCap+" / 1.5 · Full stops: "+st.pDot+" / 1.5"))),
+   h("p",{cls:"muted small"},"For a full correction of your grammar, copy your text and send it to your teacher."),
+   h("button",{cls:"sm",onclick:async e=>{try{await navigator.clipboard.writeText(it.topic+"\n\n"+(val||""));e.target.textContent="Copied ✓"}catch(x){}}},"📋 Copy my text"));return box}
+ box.append(h("div",{cls:"prompt"},h("span",{cls:"num"},(i+1)+"."),itemPrompt(it)));
+ const fb=h("div",{cls:"fb show "+(ok?"ok":"bad")});
+ if(ok)fb.append("✓ Correct!");
+ else fb.append(h("span",{cls:"why",text:"✗ Your answer: "+(val||"(empty)")}),h("span",{cls:"ans",html:"Correct answer: <em>"+esc(rightOf(it))+"</em>"}));
+ if(it.t==="mc"){if(it.x)fb.append(h("span",{cls:"why muted",style:"margin-top:4px",text:"💡 "+it.x}))}
+ else fb.append(h("span",{cls:"why",style:"margin-top:4px;font-weight:400",html:"💡 <b>"+esc(it.w)+"</b> = "+esc(it.d)+"<br><span class='muted'>"+esc(it.e)+"</span> "+"<span class='muted small'>("+progOf(it.l).name+" · Lesson "+lnum(it.l)+")</span>"}));
+ box.append(fb);return box}
+function runTest(items,store,onSubmit){/* store: object with .a array saved live */
+ store.a=store.a||items.map(()=>null);const wrap=h("div");
+ items.forEach((it,i)=>wrap.append(renderItem(it,i,store.a[i],v=>{store.a[i]=v;save()})));
+ const msg=h("p",{cls:"tip",style:"color:var(--gold);font-weight:700"});let warned=false;
+ wrap.append(msg,h("button",{cls:"primary big",onclick:()=>{const empty=store.a.filter((v,i)=>items[i].t!=="es"&&(v==null||v==="")).length;
+  if(empty&&!warned){warned=true;msg.textContent="⚠️ "+empty+" question(s) without an answer. You can't do this test again. Press the button again to submit anyway.";return}
+  onSubmit()}},"✓ Submit my answers"));
+ return wrap}
+function scoreOf(items,a){let s=0,m=0;items.forEach((it,i)=>{s+=gradeItem(it,a[i]);m+=MAXP(it)});return{s:Math.round(s*2)/2,m}}
+function recordMistakes(items,a){items.forEach((it,i)=>{if(it.t==="es"||it.t==="mc")return;if(gradeItem(it,a[i])<1){S.qmis[it.l]=(S.qmis[it.l]||0)+1;markWeak(it.w,it.l)}})}
+
+/* ---------- quiz page ---------- */
+function QuizPage(key){
+ const m=String(key||"").match(/^(beg|int|adv)(m?)(\d+)$/);if(!m)return Home();
+ const p=PROGRAMS[m[1]],mk=!!m[2],idx=+m[3];const wrap=h("div");
+ const title=mk?"Makeup quiz · "+p.name:"Quiz "+(idx+1)+" · "+p.name;
+ const back=h("button",{onclick:()=>location.hash="#home"},"🏠 Back to Home");
+ if(lvlIdx(p.k)>lvlIdx(P().k))return h("div",null,coach("This quiz is in a higher level. 🔒 Finish your level first."),h("div",{cls:"card"},back));
+ let q=S.qz[key];
+ if(!q||!q.done){
+  if(mk){const st=S.mk[p.k];if(!st||st.round!==idx||remedLeft(p).length)return h("div",null,coach("The makeup quiz opens after you repeat your lessons."),h("div",{cls:"card"},back))}
+  else{if(!blockDone(p,idx))return h("div",null,coach("Finish lessons "+(idx*BLOCK+1)+" to "+(idx+1)*BLOCK+" first. Then you can do this quiz. 🔒"),h("div",{cls:"card"},back));
+   for(let j=0;j<idx;j++)if(!quizDone(p,j))return h("div",null,coach("First do Quiz "+(j+1)+"."),h("div",{cls:"card"},h("button",{cls:"primary big",onclick:()=>location.hash="#quiz-"+p.k+j},"📝 Quiz "+(j+1))))}}
+ const head=h("div",{cls:"card",style:"padding-bottom:10px"},h("span",{cls:"tag"},p.ic+" "+p.name),h("h1",null,"📝 "+title));
+ function results(){q=S.qz[key];const pass=mk?q.score>=PASS_MAKEUP:null;
+  let msg="You got <b>"+q.score+" / "+q.max+"</b>. ";
+  const box=h("div",{cls:"card"},h("h2",null,"Your answers"),...q.items.map((it,i)=>reviewItem(it,i,q.a[i])));
+  const act=h("div",{cls:"card"});
+  if(mk){if(pass)msg+="🎉 You passed the makeup quiz!";else msg+="You need "+PASS_MAKEUP+" / 20. Don't give up! Repeat the lessons again, then you get a new makeup quiz."}
+  else if(idx<2)msg+="Your score is saved. Now continue with the next lessons. 💪";
+  else{const t=levelTotal(p);msg+="Your total for the 3 quizzes: <b>"+t+" / 60</b>. "+(t>=PASS_LEVEL?"🎉 You passed the "+p.name+" level!":"You need "+PASS_LEVEL+" to pass. Don't worry: repeat some lessons, then do a makeup quiz.")}
+  act.append(h("button",{cls:"primary big",onclick:()=>location.hash="#home"},"Continue →"));
+  const c=coach(msg,{big:true});setTimeout(()=>c.mood(q.score>=q.max*0.75?"happy":"sad"),200);
+  wrap.replaceChildren(head,c,act,box);window.scrollTo(0,0)}
+ if(q&&q.done){results();return wrap}
+ function start(){if(!S.qz[key]){const seed=(Date.now()%100000)+idx*7;
+   const ids=mk?S.mk[p.k].ids.concat(p.ids.filter(n=>!S.mk[p.k].ids.includes(n))):blocksOf(p)[idx];
+   const spec=COMP[p.k][mk?2:idx];
+   let items;if(mk){const r=seeded(seed);const pool1=wordsOf(S.mk[p.k].ids),poolAll=wordsOf(p.ids);const taken=new Set();
+    const nonEs=spec.filter(s=>s[0]!=="es");const half=nonEs.map(([t,n])=>[t,Math.ceil(n/2)]),rest=nonEs.map(([t,n])=>[t,n-Math.ceil(n/2)]);
+    items=pickItems(half,pool1,usedWords(p.k),r,taken).concat(pickItems(rest,poolAll,usedWords(p.k),r,taken));
+    if(spec.some(s=>s[0]==="es"))items.push({t:"es",topic:pickEssay(r),pool:p.k});
+    S.mk[p.k].quiz=key}
+   else items=buildQuiz(p,ids,spec,seed);
+   S.qz[key]={items,a:null,started:TODAY()};save()}
+  q=S.qz[key];
+  const body=h("div",{cls:"card"},runTest(q.items,q,()=>{const sc=scoreOf(q.items,q.a);q.score=sc.s;q.max=sc.m;q.done=true;q.at=TODAY();
+    recordMistakes(q.items,q.a);save();if(mk||idx===2)checkLevel(p);save();setPill();results()}));
+  wrap.replaceChildren(head,coach("Answer all the questions, then press <b>Submit</b> at the bottom. Remember: <b>only one try</b>. Take your time. 🙂"),body);window.scrollTo(0,0)}
+ if(q){start();return wrap}
+ const n=COMP[p.k][mk?2:idx].reduce((a,s)=>a+s[1],0);
+ wrap.append(head,coach((mk?"This is your <b>makeup quiz</b> with new questions. You need <b>"+PASS_MAKEUP+" / 20</b> to pass the level.":"Time for <b>Quiz "+(idx+1)+"</b>! It is about lessons "+(idx*BLOCK+1)+" to "+(idx+1)*BLOCK+".")+" It has <b>"+n+" questions</b> (20 points). <b>You can do it only one time</b>, so take your time.",{big:true}),
+  h("div",{cls:"card"},h("button",{cls:"primary big",onclick:start},"▶ Start the quiz"),h("div",{style:"margin-top:8px"},back)));
+ return wrap}
+
+/* ---------- final test ---------- */
+const FT_G=[
+ {q:"She has worked here ___ 2019.",o:["since","for","from","during"],a:0,x:"Use \"since\" with a starting point in time."},
+ {q:"If I ___ you, I would accept the offer.",o:["am","was","were","be"],a:2,x:"Second conditional: If + were."},
+ {q:"The report ___ by the team last week.",o:["was written","wrote","has written","is writing"],a:0,x:"Passive in the past: was/were + past participle."},
+ {q:"I'm looking forward ___ you soon.",o:["to seeing","to see","seeing","see"],a:0,x:"\"Look forward to\" + verb-ing."},
+ {q:"He asked me where ___.",o:["I lived","do I live","did I live","I live in"],a:0,x:"In reported questions, use statement word order."},
+ {q:"We ___ finish today; the deadline is next week.",o:["don't have to","mustn't","can't to","shouldn't to"],a:0,x:"\"Don't have to\" = it is not necessary."},
+ {q:"This is the village ___ my grandfather was born.",o:["where","which","who","what"],a:0,x:"Use \"where\" for places."},
+ {q:"By the time we arrived, the meeting ___.",o:["had already started","already started","has already started","was already start"],a:0,x:"Past perfect: finished before another past action."},
+ {q:"She is used to ___ early.",o:["waking up","wake up","woke up","wakes up"],a:0,x:"\"Be used to\" + verb-ing."},
+ {q:"I wish I ___ more free time.",o:["had","have","will have","having"],a:0,x:"\"I wish\" + past simple for a wish about now."}];
+const FT_C=[
+ {q:"Which sentence is correct?",o:["He doesn't like coffee.","He don't like coffee.","He not like coffee.","He doesn't likes coffee."],a:0,x:"He/she/it + doesn't + base verb."},
+ {q:"Which sentence is correct?",o:["I agree with you.","I am agree with you.","I am agreeing with you.","I agreeing with you."],a:0,x:"\"Agree\" is a verb: I agree."},
+ {q:"Which sentence is correct?",o:["She explained the problem to me.","She explained me the problem.","She explain me the problem.","She explained to me the problem it."],a:0,x:"Explain something TO someone."},
+ {q:"Which sentence is correct?",o:["I saw him yesterday.","I have seen him yesterday.","I have saw him yesterday.","I see him yesterday."],a:0,x:"With \"yesterday\", use the past simple."},
+ {q:"Which sentence is correct?",o:["Can you give me some advice?","Can you give me an advice?","Can you give me advices?","Can you give me a advice?"],a:0,x:"\"Advice\" is uncountable."},
+ {q:"Which sentence is correct?",o:["The information is correct.","The informations are correct.","The information are correct.","The informations is correct."],a:0,x:"\"Information\" is uncountable and singular."},
+ {q:"Which sentence is correct?",o:["I have been living here for five years.","I'm living here since five years.","I live here since five years.","I am here since five years."],a:0,x:"Present perfect + for + a period of time."},
+ {q:"Which sentence is correct?",o:["She is taller than me.","She is more taller than me.","She is tallest than me.","She is more tall than me."],a:0,x:"Short adjectives: tall → taller."},
+ {q:"Which sentence is correct?",o:["We discussed the budget.","We discussed about the budget.","We discussed on the budget.","We did discuss about the budget."],a:0,x:"\"Discuss\" has no preposition."},
+ {q:"Which sentence is correct?",o:["Despite the rain, we went out.","Despite of the rain, we went out.","Despite it rained, we went out.","Although of the rain, we went out."],a:0,x:"\"Despite\" + noun, with no \"of\"."}];
+const FT_L=[
+ {q:"The road was closed. ___, we took another way.",o:["Therefore","Although","Despite","Unless"],a:0,x:"\"Therefore\" introduces a result."},
+ {q:"I'll call you ___ I arrive at the hotel.",o:["as soon as","despite","unless","whereas"],a:0,x:"\"As soon as\" = immediately when."},
+ {q:"We had to ___ the visit because of the storm.",o:["call off","look after","bring up","turn up"],a:0,x:"\"Call off\" = cancel."},
+ {q:"She ___ her grandmother when she was sick.",o:["looked after","looked up","gave up","ran out"],a:0,x:"\"Look after\" = take care of."},
+ {q:"___ he was tired, he finished the report.",o:["Even though","Because of","Despite","In spite"],a:0,x:"\"Even though\" + a full sentence."},
+ {q:"We ran ___ money at the end of the month.",o:["out of","into","over","off"],a:0,x:"\"Run out of\" = have no more."},
+ {q:"You can ___ on me. I will help you.",o:["count","look","call","put"],a:0,x:"\"Count on\" = trust someone to help."},
+ {q:"I like tea, ___ my sister prefers coffee.",o:["whereas","therefore","unless","as soon as"],a:0,x:"\"Whereas\" shows a contrast."},
+ {q:"Please ___ this form and give it back to me.",o:["fill in","fill up","take in","put on"],a:0,x:"\"Fill in\" a form = write the information."},
+ {q:"The meeting was cancelled ___ the strike.",o:["due to","although","unless","whereas"],a:0,x:"\"Due to\" + noun = because of."}];
+const FT_SECS=[["Choose the right word","mw",4],["Choose the right meaning","wm",4],["Complete the sentence (choose)","gq",4],["Complete the sentence (write)","gt",4],["Write the word","mt",4],["Listen and choose the right spelling","lc",4],["Listen and write the missing word","lt",4],["Complete the word","cw",4],["Grammar","G",4],["Find the correct sentence","C",4],["Linking words and phrasal verbs","L",4],["Writing","es",1]];
+function buildFinal(seed){const r=seeded(seed);const ids=PROGRAMS.int.ids.concat(PROGRAMS.adv.ids);const pool=wordsOf(ids);const ex=usedWords("");const taken=new Set();
+ const key=(q,o)=>q+"|"+o.slice().sort().join("|");
+ const usedQ=new Set();(S.fin||[]).forEach(f=>(f.items||[]).forEach(it=>it.t==="mc"&&usedQ.add(key(it.q,it.o))));
+ const pickMC=(bank,n)=>{const fresh=shuf(bank.filter(q=>!usedQ.has(key(q.q,q.o))),r),old=shuf(bank.filter(q=>usedQ.has(key(q.q,q.o))),r);return [...fresh,...old].slice(0,n).map(q=>mkMC(q,r))};
+ const secs=[],items=[];
+ FT_SECS.forEach(([title,t,n])=>{let its;
+  if(t==="G")its=pickMC(FT_G,n);else if(t==="C")its=pickMC(FT_C,n);else if(t==="L")its=pickMC(FT_L,n);
+  else if(t==="es")its=[{t:"es",topic:pickEssay(r),pool:"adv"}];else its=pickItems([[t,n]],pool,ex,r,taken);
+  secs.push({title,from:items.length,n:its.length});items.push(...its)});
+ return{secs,items}}
+function startFinal(){const f=buildFinal(Date.now()%100000);S.fin.push({secs:f.secs,items:f.items,a:null});save();if(location.hash==="#final")route();else location.hash="#final"}
+function Final(){S.fin=S.fin||[];const wrap=h("div");const back=h("button",{onclick:()=>location.hash="#home"},"🏠 Back to Home");
+ if(!(S.lv.adv&&S.lv.adv.passed))return h("div",null,coach("The <b>final test</b> opens when you pass the Advanced level. 🔒"),h("div",{cls:"card"},back));
+ const head=h("div",{cls:"card",style:"padding-bottom:10px"},h("span",{cls:"tag"},"🏆 Final test"),h("h1",null,"Final test"));
+ const cur=S.fin.find(f=>!f.done);
+ if(S.cert)return h("div",null,head,coach("You passed the final test with <b>"+S.cert.pct+"%</b>. 🎉 Your certificate is ready."),h("div",{cls:"card"},h("button",{cls:"primary big",onclick:()=>location.hash="#cert"},"🏅 See my certificate"),h("div",{style:"margin-top:8px"},back)));
+ function results(f){const pct=Math.round(f.score/f.max*100);const pass=f.score/f.max>=PASS_FINAL;
+  const c=coach("Your score: <b>"+f.score+" / "+f.max+" ("+pct+"%)</b>. "+(pass?"🎉 Congratulations! You passed the final test.":S.fin.length<2?"You need 70%. You have <b>one more try</b> with new questions. Review your lessons first.":"You need 70%. You used your 2 tries. Keep practicing with your lessons and your teacher."),{big:true});
+  setTimeout(()=>c.mood(pass?"happy":"sad"),200);
+  const rv=h("div");f.secs.forEach((s,k)=>{const c2=h("div",{cls:"card"},h("h2",null,"Exercise "+(k+1)+": "+s.title));for(let i=s.from;i<s.from+s.n;i++)c2.append(reviewItem(f.items[i],i-s.from,f.a[i]));rv.append(c2)});
+  wrap.replaceChildren(head,c,h("div",{cls:"card"},pass?h("button",{cls:"primary big",onclick:()=>location.hash="#cert"},"🏅 See my certificate"):(S.fin.length<2?h("button",{cls:"primary big",onclick:startFinal},"↺ Second try (new questions)"):null),h("div",{style:"margin-top:8px"},back)),rv);window.scrollTo(0,0)}
+ function run(f){const body=h("div");
+  f.a=f.a||f.items.map(()=>null);
+  f.secs.forEach((s,k)=>{const c2=h("div",{cls:"card"},h("span",{cls:"tag"},"Exercise "+(k+1)+" of "+f.secs.length),h("h2",null,s.title));
+   for(let i=s.from;i<s.from+s.n;i++){const ii=i;c2.append(renderItem(f.items[i],i-s.from,f.a[i],v=>{f.a[ii]=v;save()}))}body.append(c2)});
+  const msg=h("p",{cls:"tip",style:"color:var(--gold);font-weight:700"});let warned=false;
+  body.append(h("div",{cls:"card"},msg,h("button",{cls:"primary big",onclick:()=>{const empty=f.a.filter((v,i)=>f.items[i].t!=="es"&&(v==null||v==="")).length;
+   if(empty&&!warned){warned=true;msg.textContent="⚠️ "+empty+" question(s) without an answer. Press again to submit anyway.";return}
+   const sc=scoreOf(f.items,f.a);f.score=sc.s;f.max=sc.m;f.done=true;f.at=TODAY();
+   if(f.score/f.max>=PASS_FINAL)S.cert={name:S.name||"",score:f.score,max:f.max,pct:Math.round(f.score/f.max*100),date:TODAY()};
+   save();results(f)}},"✓ Submit the final test")));
+  wrap.replaceChildren(head,coach("Answer all 12 exercises, then press <b>Submit</b> at the bottom. Take your time. Good luck, "+esc(firstName())+"! 🍀"),body);window.scrollTo(0,0)}
+ if(cur){run(cur);return wrap}
+ const last=S.fin[S.fin.length-1];
+ if(last){results(last);return wrap}
+ wrap.append(head,coach("Well done for passing all the levels! 🎉 The final test has <b>12 exercises</b> (Intermediate and Advanced) with new questions. You need <b>70%</b> to get your certificate. You have <b>2 tries</b>.",{big:true}),
+  h("div",{cls:"card"},h("button",{cls:"primary big",onclick:startFinal},"▶ Start the final test"),h("div",{style:"margin-top:8px"},back)));
+ return wrap}
+
+/* ---------- certificate ---------- */
+function Cert(){if(!S.cert)return h("div",null,coach("Your certificate will be here when you pass the final test. 🏅"),h("div",{cls:"card"},h("button",{onclick:()=>location.hash="#home"},"🏠 Back to Home")));
+ const c=S.cert;const d=new Date(c.date+"T12:00:00");const ds=isNaN(d)?c.date:d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+ const cert=h("div",{cls:"cert"},h("div",{cls:"cert-in"},
+  h("div",{cls:"cert-top"},"🏅"),h("div",{cls:"cert-t"},"Certificate of Achievement"),h("div",{cls:"cert-s"},"This certificate is proudly presented to"),
+  h("div",{cls:"cert-name",text:c.name||"Student"}),
+  h("div",{cls:"cert-s"},"for completing the English program of the Learn English Today app, up to the Advanced level, and passing the final test."),
+  h("div",{cls:"cert-score"},"Final test score: "+c.score+" / "+c.max+" ("+c.pct+"%)"),
+  h("div",{cls:"cert-row"},h("div",null,h("b",null,ds),h("span",null,"Date")),h("div",null,h("b",{style:"font-family:cursive"},"Ziyad"),h("span",null,"Your teacher"))),
+  h("div",{cls:"cert-note"},"This certificate only recognizes your effort and progress inside the Learn English Today app. It is not an official or accredited certificate.")));
+ return h("div",null,h("div",{cls:"noprint"},coach("Congratulations, "+esc(firstName())+"! 🎉 Here is your certificate. Press <b>Print</b> to print it or save it as a PDF.")),cert,
+  h("div",{cls:"card noprint"},h("button",{cls:"primary big",onclick:()=>window.print()},"🖨️ Print my certificate"),h("div",{style:"margin-top:8px"},h("button",{onclick:()=>location.hash="#home"},"🏠 Back to Home"))))}
+
+function LockView(n,lk){const p=progOf(n);
+ if(lk==="level")return h("div",null,coach("This lesson is in the <b>"+p.name+"</b> level. 🔒 To open it, finish your level and get <b>45 / 60</b> in your quizzes."),h("div",{cls:"card"},h("button",{cls:"primary big",onclick:()=>location.hash="#home"},"🏠 Back to Home")));
+ const j=+lk.slice(4);return h("div",null,coach("Before this lesson, you need to do <b>Quiz "+(j+1)+"</b>. 📝"),h("div",{cls:"card"},h("button",{cls:"primary big",onclick:()=>location.hash="#quiz-"+p.k+j},"📝 Go to Quiz "+(j+1))))}
+
 /* ================= ROUTER ================= */
 const TABS=[["home","🏠","Home"],["lessons","📚","Lessons"],["words","🔤","Words"],["practice","💪","Practice"],["more","☰","More"]];
 function route(){const hsh=(location.hash||"#home").slice(1);const [page,arg]=hsh.split("-");
- const tabOf={lesson:"lessons",send:"more",backup:"more",help:"more",level:"more",test:"more"}[page]||page;
+ const tabOf={lesson:"lessons",quiz:"lessons",final:"lessons",send:"more",backup:"more",help:"more",level:"more",test:"more",cert:"more"}[page]||page;
  const wc=weakCount();
  document.getElementById("tabs").replaceChildren(...TABS.map(([k,ic,t])=>h("a",{href:"#"+k,cls:k===tabOf?"on":null},h("span",{cls:"ic"},ic),k==="practice"&&wc?h("span",{cls:"badge",text:String(wc)}):null,t)));
  setPill();
  const v=document.getElementById("view");v.replaceChildren();COACH=null;try{speechSynthesis.cancel()}catch(e){}
- const fn={home:Home,lessons:()=>Lessons(arg),level:Level,test:Test,lesson:()=>Lesson(Math.min(N,Math.max(1,parseInt(arg)||1)),arg&&arg.includes(".")?+arg.split(".")[1]:0),words:Words,practice:Practice,weak:Practice,more:More,send:()=>Send(+arg||current()),backup:Backup,help:Help}[page]||Home;
+ const fn={home:Home,lessons:()=>Lessons(arg),level:Level,test:()=>S.level?Level():Test(),quiz:()=>QuizPage(arg),final:Final,cert:Cert,lesson:()=>Lesson(Math.min(N,Math.max(1,parseInt(arg)||1)),arg&&arg.includes(".")?+arg.split(".")[1]:0),words:Words,practice:Practice,weak:Practice,more:More,send:()=>Send(+arg||current()),backup:Backup,help:Help}[page]||Home;
  v.append(fn());window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 
@@ -1790,42 +2101,64 @@ window.addEventListener("hashchange",route);
 function Home(){
  if(!S.name){const i=h("input",{type:"text",dir:"auto",placeholder:"Your name",autocomplete:"given-name"});
   const go=()=>{const v=i.value.trim();if(v){S.name=v;save();route()}};i.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
-  return h("div",null,coach("Hello! 👋 I'm <b>Sam</b>, your English teacher. I will help you every day. What's your name?",{big:true,acts:[h("div",{cls:"row"},h("div",{style:"flex:1;min-width:160px"},i),h("button",{cls:"primary",onclick:go},"OK"))]}))}
+  return h("div",null,coach("Hello! 👋 I'm <b>Ziyad</b>, your English teacher. I will help you every day. What's your name?",{big:true,acts:[h("div",{cls:"row"},h("div",{style:"flex:1;min-width:160px"},i),h("button",{cls:"primary",onclick:go},"OK"))]}))}
  if(!S.level)return Test();
  if(!S.toured)return Tour();
- const p=P(),dc=doneCount(),cur=current(),L=LESSONS[cur-1],day=today(),wc=weakCount();
- const doneToday=lessonDoneToday();const allDone=dc===p.ids.length;const ln=lnum(cur);
- const nxt=PROGRAMS[PORDER[PORDER.indexOf(p.k)+1]];
- let msg;
- if(allDone)msg="Wow, "+esc(firstName())+"! You finished <b>all "+p.ids.length+" lessons</b> of the <b>"+p.name+"</b> program. 🎉 "+(nxt?"You are ready for the <b>"+nxt.name+"</b> program!":"Now practice your difficult words and repeat any lesson you like.");
- else if(doneToday)msg="Great work today, "+esc(firstName())+"! ✅ You finished <b>Lesson "+lnum(doneToday)+"</b>. Do the listening, and come back tomorrow for Lesson "+ln+".";
- else{const started=S.res[cur]&&Object.keys(S.res[cur]).length;
-  msg="Hi "+esc(firstName())+"! "+(started?"Let's finish":"Today we learn")+" <b>Lesson "+ln+": "+esc(L.t)+"</b>. It takes about 40 minutes. "+(wc&&!day.prac?"First, a quick practice of your difficult words. Then the lesson.":"Press the big green button to start.")}
- const beg=p.k==="beg";
- const steps=[];
- if(wc)steps.push({t:"Practice difficult words",s:"5 minutes · "+wc+" words to review",done:day.prac,go:"#practice"});
- steps.push({t:"Lesson "+ln+": "+L.t,s:"30 minutes · "+L.w.length+" new words + exercises",done:!!doneToday,go:"#lesson-"+cur});
- steps.push(beg?{t:"Listening",s:"10 minutes · listen to your words again and repeat them",done:day.listen,go:null,listen:true}:
-  {t:"Listening",s:"15 minutes · BBC 6 Minute English",done:day.listen,go:null,listen:true});
- const nextIdx=steps.findIndex(x=>!x.done);
- const plan=h("div",{cls:"plan"},...steps.map((x,i)=>{
-  const el=h(x.go?"a":"div",{cls:"step"+(x.done?" done":"")+(i===nextIdx?" next":""),href:x.go||null},
-   h("span",{cls:"n"},x.done?"✓":String(i+1)),h("span",{cls:"t"},h("b",null,x.t),h("span",null,x.s)),
-   x.listen?null:h("span",{cls:"go"},"›"));
+ let p=P(),sg=stage(p);if(P()!==p){p=P();sg=stage(p)}
+ setPill();
+ const top=[];
+ if(S.justPassed){const jp=S.justPassed,q=PROGRAMS[jp.k];delete S.justPassed;save();
+  const c=coach("🎉 Congratulations, "+esc(firstName())+"! You passed the <b>"+q.name+"</b> level "+(jp.how==="makeup"?"(makeup quiz: <b>"+jp.score+" / 20</b>)":"with <b>"+jp.score+" / 60</b>")+". Welcome to <b>"+p.ic+" "+p.name+"</b>!",{big:true});setTimeout(()=>c.mood("happy"),300);top.push(c)}
+ const day=today(),wc=weakCount(),dc=doneCount();
+ const pr=wc?{t:"Practice difficult words",s:"5 minutes · "+wc+" words to review",done:day.prac,go:"#practice"}:null;
+ let msg,btn;const steps=[];
+ if(sg.st==="quiz"){const b=sg.b;
+  msg="Great work! You finished lessons "+(b*BLOCK+1)+" to "+(b+1)*BLOCK+". Now it's time for <b>Quiz "+(b+1)+"</b>: 20 points, <b>one try only</b>. Take your time. 💪";
+  if(pr)steps.push(pr);steps.push({t:"📝 Quiz "+(b+1)+" · "+p.name,s:"20 points · one try only",done:false,go:"#quiz-"+p.k+b});
+  btn=h("button",{cls:"primary big",onclick:()=>location.hash="#quiz-"+p.k+b},"📝 Start Quiz "+(b+1))}
+ else if(sg.st==="remed"){const m=S.mk[p.k],left=remedLeft(p);
+  msg=(m.round===1?"Your total in the 3 quizzes is <b>"+levelTotal(p)+" / 60</b>. You need <b>45</b> to pass.":"Your makeup quiz score was <b>"+m.last+" / 20</b>. You need <b>15</b>.")+" Don't worry! 💪 Repeat these <b>"+m.ids.length+" lessons</b> (do Exercise 1 and Exercise 2 again). Then you get a <b>makeup quiz</b> with new questions.";
+  m.ids.forEach(n=>steps.push({t:"Lesson "+lnum(n)+": "+LESSONS[n-1].t,s:"Repeat Exercise 1 and Exercise 2",done:redone(n,m.since),go:"#lesson-"+n}));
+  steps.push({t:"📝 Makeup quiz",s:"Opens when you repeat all the lessons above",done:false,go:null,lock:true});
+  btn=h("button",{cls:"primary big",onclick:()=>location.hash="#lesson-"+left[0]},"▶ Repeat Lesson "+lnum(left[0]))}
+ else if(sg.st==="makeup"){const m=S.mk[p.k];
+  msg="Very good! You repeated all your lessons. 👏 Now do the <b>makeup quiz</b>: new questions, one try. You need <b>15 / 20</b> to pass the level.";
+  steps.push({t:"📝 Makeup quiz · "+p.name,s:"20 points · one try only",done:false,go:"#quiz-"+p.k+"m"+m.round});
+  btn=h("button",{cls:"primary big",onclick:()=>location.hash="#quiz-"+p.k+"m"+m.round},"📝 Start the makeup quiz")}
+ else if(sg.st==="passed"){S.fin=S.fin||[];
+  if(S.cert){msg="You finished everything and passed the final test with <b>"+S.cert.pct+"%</b>! 🏆 Keep practicing with your lessons.";btn=h("button",{cls:"primary big",onclick:()=>location.hash="#cert"},"🏅 See my certificate")}
+  else{const tries=S.fin.filter(f=>f.done).length,inprog=S.fin.some(f=>!f.done);
+   if(tries>=2&&!inprog){msg="You used your 2 tries for the final test. Keep practicing with your lessons and your teacher. 💪";btn=h("button",{cls:"primary big",onclick:()=>location.hash="#final"},"See my results")}
+   else{msg="Amazing! 🎉 You passed all the levels. Now the last step: the <b>final test</b> (12 exercises). You need <b>70%</b> to get your certificate.";
+    steps.push({t:"🏆 Final test",s:"12 exercises · "+(2-tries)+(2-tries===1?" try":" tries")+" left",done:false,go:"#final"});
+    btn=h("button",{cls:"primary big",onclick:()=>location.hash="#final"},inprog?"▶ Continue the final test":"🏆 Start the final test")}}}
+ else{const cur=current(),L=LESSONS[cur-1],ln=lnum(cur),doneToday=lessonDoneToday();
+  if(doneToday)msg="Great work today, "+esc(firstName())+"! ✅ You finished <b>Lesson "+lnum(doneToday)+"</b>. Do the listening, and come back tomorrow for Lesson "+ln+".";
+  else{const started=S.res[cur]&&Object.keys(S.res[cur]).length;
+   msg="Hi "+esc(firstName())+"! "+(started?"Let's finish":"Today we learn")+" <b>Lesson "+ln+": "+esc(L.t)+"</b>. It takes about 40 minutes. "+(wc&&!day.prac?"First, a quick practice of your difficult words. Then the lesson.":"Press the big green button to start.")}
+  const beg=p.k==="beg";
+  if(pr)steps.push(pr);
+  steps.push({t:"Lesson "+ln+": "+L.t,s:"30 minutes · "+L.w.length+" new words + exercises",done:!!doneToday,go:"#lesson-"+cur});
+  steps.push(beg?{t:"Listening",s:"10 minutes · listen to your words again and repeat them",done:day.listen,listen:true}:{t:"Listening",s:"15 minutes · BBC 6 Minute English",done:day.listen,listen:true});
+  btn=h("button",{cls:"primary big",onclick:()=>location.hash=(wc&&!day.prac&&!doneToday)?"#practice":"#lesson-"+cur},doneToday?"Open Lesson "+ln+" (tomorrow's lesson)":(wc&&!day.prac?"▶ Start: practice, then lesson":"▶ Start Lesson "+ln))}
+ const nextIdx=steps.findIndex(x=>!x.done&&!x.lock);
+ const plan=steps.length?h("div",{cls:"plan"},...steps.map((x,i)=>{
+  const el=h(x.go?"a":"div",{cls:"step"+(x.done?" done":"")+(i===nextIdx?" next":"")+(x.lock?" locked":""),href:x.go||null},
+   h("span",{cls:"n"},x.done?"✓":x.lock?"🔒":String(i+1)),h("span",{cls:"t"},h("b",null,x.t),h("span",null,x.s)),x.go?h("span",{cls:"go"},"›"):null);
   if(x.listen){el.addEventListener("click",()=>{day.listen=true;save();
-    if(beg){location.hash="#words";return}
-    window.open("https://www.bbc.co.uk/learningenglish/english/features/6-minute-english","_blank");setTimeout(route,300)});
-   el.title=beg?"Open your word bank":"Open BBC 6 Minute English"}
-  return el}));
- const startBtn=allDone?(nxt?h("button",{cls:"primary big",onclick:()=>{S.level=nxt.k;save();route()}},nxt.ic+" Start the "+nxt.name+" program"):h("button",{cls:"primary big",onclick:()=>location.hash="#practice"},"💪 Practice my words")):
-  h("button",{cls:"primary big",onclick:()=>location.hash=(wc&&!day.prac&&!doneToday)?"#practice":"#lesson-"+cur},doneToday?"Open Lesson "+ln+" (tomorrow's lesson)":(wc&&!day.prac?"▶ Start: practice, then lesson":"▶ Start Lesson "+ln));
+    if(p.k==="beg"){location.hash="#words";return}
+    window.open("https://www.bbc.co.uk/learningenglish/english/features/6-minute-english","_blank");setTimeout(route,300)})}
+  return el})):null;
  const learned=p.ids.reduce((a,i)=>a+(isDone(i)?LESSONS[i-1].w.length:0),0);
- return h("div",null,coach(msg,{big:true}),
-  h("div",{cls:"card"},h("h2",null,"📅 Today's plan"),plan,h("div",{style:"margin-top:12px"},startBtn)),
-  h("div",{cls:"card"},h("div",{cls:"row"},h("b",null,"Your program: "+p.ic+" "+p.name),h("span",{cls:"muted small"},p.lvl),h("span",{cls:"spacer"}),h("a",{href:"#level",cls:"small"},"Change")),
+ const qline=[0,1,2].map(b=>{const q=S.qz[p.k+b];return h("div",{cls:"stat"},h("b",null,q&&q.done?String(q.score):"—"),"Quiz "+(b+1)+" / 20")});
+ return h("div",null,...top,coach(msg,{big:!top.length}),
+  h("div",{cls:"card"},h("h2",null,"📅 Today's plan"),plan,h("div",{style:"margin-top:12px"},btn)),
+  h("div",{cls:"card"},h("div",{cls:"row"},h("b",null,"Your level: "+p.ic+" "+p.name),h("span",{cls:"muted small"},p.lvl),h("span",{cls:"spacer"}),h("a",{href:"#level",cls:"small"},"Details")),
    h("div",{cls:"row",style:"margin-top:8px"},h("b",null,"Your progress"),h("span",{cls:"spacer"}),h("span",{cls:"muted small"},dc+" of "+p.ids.length+" lessons")),
    h("div",{cls:"bar"},h("i",{style:"width:"+Math.round(dc/p.ids.length*100)+"%"})),
-   h("div",{cls:"stats",style:"margin-top:10px"},h("div",{cls:"stat"},h("b",null,String(dc)),"lessons"),h("div",{cls:"stat"},h("b",null,String(learned)),"words learned"),h("div",{cls:"stat"},h("b",null,String(wc)),"to review"))))}
+   h("div",{cls:"stats",style:"margin-top:10px"},h("div",{cls:"stat"},h("b",null,String(dc)),"lessons"),h("div",{cls:"stat"},h("b",null,String(learned)),"words learned"),h("div",{cls:"stat"},h("b",null,String(wc)),"to review")),
+   h("div",{cls:"stats",style:"margin-top:8px"},...qline),
+   h("p",{cls:"muted small",style:"margin-bottom:0"},"Quiz total: "+levelTotal(p)+" / 60 · you need 45 to go to the next level.")))}
 
 /* ================= LEVEL TEST ================= */
 function Test(){
@@ -1860,26 +2193,28 @@ function Test(){
   wrap.replaceChildren(c,h("div",{cls:"card"},h("h2",null,p.ic+" "+p.name+" program"),h("p",null,p.d),h("p",{cls:"muted small"},p.ids.length+" lessons · one lesson a day"),
    skipped?null:h("div",{cls:"muted small",style:"margin-bottom:10px"},...score.slice(0,n).map((x,j)=>h("div",null,"Part "+(j+1)+": "+x+" / 10"))),
    h("button",{cls:"primary big",onclick:()=>{S.level=lv;save();goHome()}},"▶ Start the "+p.name+" program"),
-   h("div",{style:"margin-top:8px"},h("button",{onclick:()=>{if(!S.level){S.level=lv;save()}location.hash="#level"}},"Choose another program"))));window.scrollTo(0,0)}
+   ));window.scrollTo(0,0)}
  intro();return wrap}
 
 /* ================= LEVEL / PROGRAMS ================= */
-function Level(){
- const cards=PORDER.map(k=>{const p=PROGRAMS[k],dc=doneCount(p),mine=S.level===k;
-  return h("div",{cls:"card"},h("div",{cls:"row"},h("span",{style:"font-size:30px"},p.ic),h("div",{style:"flex:1"},h("h2",{style:"margin:0"},p.name),h("span",{cls:"muted small"},p.lvl+" · "+p.ids.length+" lessons")),mine?h("span",{cls:"tag"},"My program"):null),
+function Level(){const mi=lvlIdx(P().k);
+ const cards=PORDER.map(k=>{const p=PROGRAMS[k],pi=lvlIdx(k),dc=doneCount(p),lv=S.lv[k];
+  const status=lv&&lv.passed?"✓ Passed":pi<mi?"✓ Done":pi===mi?"Your level now":"🔒 Locked";
+  const anyQ=[0,1,2].some(b=>quizDone(p,b));
+  return h("div",{cls:"card"},h("div",{cls:"row"},h("span",{style:"font-size:30px"},p.ic),h("div",{style:"flex:1"},h("h2",{style:"margin:0"},p.name),h("span",{cls:"muted small"},p.lvl+" · "+p.ids.length+" lessons · 3 quizzes")),h("span",{cls:"tag"+(pi>mi?" warn":pi===mi?" gold":"")},status)),
    h("p",{cls:"muted"},p.d),
    h("div",{cls:"bar"},h("i",{style:"width:"+Math.round(dc/p.ids.length*100)+"%"})),
-   h("div",{cls:"row",style:"margin-top:10px"},h("span",{cls:"muted small"},dc+" of "+p.ids.length+" lessons done"),h("span",{cls:"spacer"}),
-    h("a",{href:"#lessons-"+k,cls:"small"},"See the lessons"),
-    mine?null:h("button",{cls:"primary sm",onclick:()=>{S.level=k;save();location.hash="#home"}},"Choose")))});
- const pl=S.placed?"Your test result: <b>"+S.placed.score+" / "+(S.placed.of||30)+"</b> → <b>"+PROGRAMS[S.placed.lv].name+"</b>. ":"";
- return h("div",null,coach(pl+"There are <b>3 programs</b>, and each one has different lessons. Choose your program, or take the level test again. You never lose your progress."),
-  ...cards,h("div",{cls:"card"},h("button",{cls:"primary big",onclick:()=>location.hash="#test"},"🎯 Take the level test again")))}
+   h("div",{cls:"muted small"},dc+" of "+p.ids.length+" lessons done"),
+   anyQ||lv?h("div",{cls:"small",style:"margin-top:4px"},[0,1,2].map(b=>{const q=S.qz[k+b];return "Quiz "+(b+1)+": "+(q&&q.done?q.score+"/20":"—")}).join(" · ")+" · Total: "+levelTotal(p)+" / 60"+(lv&&lv.how==="makeup"?" · Makeup: "+lv.score+"/20":"")):null,
+   h("div",{cls:"row",style:"margin-top:8px"},h("span",{cls:"spacer"}),h("a",{href:"#lessons-"+k,cls:"small"},"See the lessons")))});
+ const pl=S.placed?"Your level test result: <b>"+S.placed.score+" / "+(S.placed.of||30)+"</b>. ":"";
+ const fin=S.lv.adv&&S.lv.adv.passed?h("div",{cls:"card"},h("h2",null,"🏆 Final test"),S.cert?h("button",{cls:"primary big",onclick:()=>location.hash="#cert"},"🏅 See my certificate"):h("button",{cls:"primary big",onclick:()=>location.hash="#final"},"Go to the final test")):null;
+ return h("div",null,coach(pl+"Your level is decided by the <b>level test</b> and your <b>quizzes</b>. After every 10 lessons there is a quiz (20 points, one try). To go to the next level, you need <b>45 / 60</b> in the 3 quizzes of your level."),...cards,fin)}
 
 function Tour(){
  const pages=[
   "Nice to meet you, <b>"+esc(firstName())+"</b>! Let me show you how this app works. It's easy. 🙂",
-  "You are in the <b>"+P().ic+" "+P().name+"</b> program. It has <b>"+P().ids.length+" lessons</b>. You can change your program in <b>☰ More</b>.",
+  "You are in the <b>"+P().ic+" "+P().name+"</b> program. It has <b>"+P().ids.length+" lessons</b>. After every 10 lessons there is a <b>quiz</b>. You need <b>45 / 60</b> in your quizzes to go to the next level.",
   "<b>Every day you do one lesson.</b> A lesson has 12 new words. You listen, you repeat, and you do exercises.",
   "<b>I check every answer.</b> If you make a mistake, I tell you <b>why</b> it is wrong and give you the correct answer.",
   "Words you get wrong go to <b>💪 Practice</b>. Practice them for 5 minutes every day, and they will go away.",
@@ -1893,21 +2228,32 @@ function Tour(){
 
 /* ================= LESSON LIST ================= */
 function Lessons(arg){
- const p=PROGRAMS[arg]||P(),mine=p===P(),cur=current(p);
+ const p=PROGRAMS[arg]||P(),mine=p===P(),cur=current(p),pi=lvlIdx(p.k),mi=lvlIdx(P().k);
  const tabs=h("div",{cls:"prog",style:"margin-top:0"},...PORDER.map(k=>{const q=PROGRAMS[k];
-  return h("button",{type:"button",cls:q===p?"on":(doneCount(q)===q.ids.length?"done":null),onclick:()=>location.hash="#lessons-"+k},h("span",{cls:"i"},q.ic),q.name)}));
- const wrap=h("div",null,coach(mine?"This is your program: <b>"+p.ic+" "+p.name+"</b> ("+p.ids.length+" lessons). <b>✓ Green</b> = finished. <b>Yellow</b> = your lesson now. You can open any lesson to repeat it.":
-   "These are the lessons of the <b>"+p.ic+" "+p.name+"</b> program. Your program now is <b>"+P().ic+" "+P().name+"</b>. You can open these lessons, or make this your program."),
-  h("div",{cls:"card"},tabs,mine?null:h("div",{style:"margin-top:10px"},h("button",{cls:"primary",onclick:()=>{S.level=p.k;save();route()}},"✓ Make "+p.name+" my program"))));
- p.parts.forEach((part,pi)=>{const c=h("div",{cls:"card"},h("span",{cls:"tag"},p.name+" · Part "+(pi+1)),h("h2",null,part.t));
-  part.ids.forEach(n=>{const k=lnum(n);
+  return h("button",{type:"button",cls:q===p?"on":(lvlIdx(k)<mi?"done":null),onclick:()=>location.hash="#lessons-"+k},h("span",{cls:"i"},lvlIdx(k)>mi?"🔒":q.ic),q.name)}));
+ const msg=mine?"Your level: <b>"+p.ic+" "+p.name+"</b>. <b>✓ Green</b> = finished. <b>Yellow</b> = now. After every 10 lessons there is a <b>quiz</b> 📝.":
+  pi<mi?"You already finished the <b>"+p.name+"</b> level. You can open its lessons to review them.":"🔒 The <b>"+p.name+"</b> level opens when you pass your level with <b>45 / 60</b> in the quizzes.";
+ const wrap=h("div",null,coach(msg),h("div",{cls:"card"},tabs));
+ const quizRow=b=>{const key=p.k+b,q=S.qz[key];const ready=mine&&blockDone(p,b)&&[...Array(b).keys()].every(j=>quizDone(p,j));
+  return h("a",{href:"#quiz-"+key,cls:"lrow quiz"+(q&&q.done?" done":"")+(ready&&!(q&&q.done)?" cur":""),id:ready&&!(q&&q.done)?"curlesson":null},
+   h("span",{cls:"num"},q&&q.done?"✓":ready?"📝":"🔒"),h("span",{style:"flex:1;font-weight:700"},"Quiz "+(b+1)+" · lessons "+(b*BLOCK+1)+"–"+(b+1)*BLOCK),
+   q&&q.done?h("span",{cls:"tag"},q.score+" / 20"):ready?h("span",{cls:"tag gold"},"Now"):null)};
+ p.parts.forEach((part,pi2)=>{const c=h("div",{cls:"card"},h("span",{cls:"tag"},p.name+" · Part "+(pi2+1)),h("h2",null,part.t));
+  part.ids.forEach(n=>{const k=lnum(n),lk=lockedLesson(n);
    if((k-1)%5===0)c.append(h("div",{cls:"week"},"Week "+weekOf(n)));
    const r=S.res[n]||{};
-   c.append(h("a",{href:"#lesson-"+n,cls:"lrow"+(isDone(n)?" done":"")+(n===cur&&!isDone(n)?" cur":""),id:n===cur?"curlesson":null},
-    h("span",{cls:"num"},isDone(n)?"✓":String(k)),h("span",{style:"flex:1"},LESSONS[n-1].t),
-    isDone(n)?h("span",{cls:"muted small",text:r.ex1+" · "+r.ex2}):(n===cur?h("span",{cls:"tag gold"},mine?"Now":"Next"):null)))});
+   c.append(h("a",{href:"#lesson-"+n,cls:"lrow"+(isDone(n)?" done":"")+(lk?" locked":"")+(n===cur&&!isDone(n)&&!lk?" cur":""),id:n===cur&&!isDone(n)&&!lk?"curlesson":null},
+    h("span",{cls:"num"},isDone(n)?"✓":lk?"🔒":String(k)),h("span",{style:"flex:1"},LESSONS[n-1].t),
+    isDone(n)?h("span",{cls:"muted small",text:r.ex1+" · "+r.ex2}):(n===cur&&!lk&&mine?h("span",{cls:"tag gold"},"Now"):null)));
+   if(k%BLOCK===0)c.append(quizRow(k/BLOCK-1))});
   wrap.append(c)});
- setTimeout(()=>{const e=document.getElementById("curlesson");if(e&&lnum(cur)>3)e.scrollIntoView({block:"center"})},50);
+ const m=S.mk[p.k],lv=S.lv[p.k];
+ if(m||lv||[0,1,2].every(b=>quizDone(p,b))){const c=h("div",{cls:"card"},h("h2",null,"🎯 Level result"),h("p",null,"Quiz total: "+levelTotal(p)+" / 60 (you need 45)"));
+  Object.keys(S.qz).filter(k=>k.startsWith(p.k+"m")&&S.qz[k].done).forEach(k=>c.append(h("p",null,"Makeup quiz "+k.slice(p.k.length+1)+": "+S.qz[k].score+" / 20")));
+  if(lv&&lv.passed)c.append(h("span",{cls:"tag"},"✓ Level passed"));
+  if(p.k==="adv"&&lv&&lv.passed)c.append(h("div",{style:"margin-top:10px"},h("button",{cls:"primary",onclick:()=>location.hash=S.cert?"#cert":"#final"},S.cert?"🏅 My certificate":"🏆 Final test")));
+  wrap.append(c)}
+ setTimeout(()=>{const e=document.getElementById("curlesson");if(e&&e.getBoundingClientRect().top>window.innerHeight*0.7)e.scrollIntoView({block:"center"})},50);
  return wrap}
 
 /* ================= LESSON ================= */
@@ -1923,6 +2269,7 @@ function gapPrompt(w){const re=new RegExp(w[0].replace(/[.*+?^${}()|[\]\\]/g,"\\
  if(!m)return{node:h("span",{text:w[2]}),answer:w[0]};
  const i=m.index;return{node:h("span",null,w[2].slice(0,i),h("span",{cls:"blank"}," "),w[2].slice(i+m[0].length)),answer:m[0]}}
 function Lesson(n,startStep){
+ const lk=lockedLesson(n);if(lk)return LockView(n,lk);
  const L=LESSONS[n-1],pg=progOf(n),k=lnum(n),nx=nextIn(n),pv=prevIn(n);S.res[n]=S.res[n]||{};const R=S.res[n];
  const rev=reviewItems(n);const lw=L.w.map(w=>w[0]);
  const STEPS=[];if(rev.length)STEPS.push(["rev","🔁","Review"]);
@@ -1960,11 +2307,11 @@ function Lesson(n,startStep){
     h("button",{cls:"primary",onclick:()=>sayAll(L.w.map(w=>w[0]))},"🔊 Listen to all 12 words")),g)}
   if(k==="ex1"){const items=shuffle(L.w,n+29).map(w=>({prompt:h("span",null,h("span",{cls:"meaning",text:w[1]}),h("span",{cls:"muted",text:"  → ?"})),answer:w[0],def:w[1],word:w[0],l:n,kind:"meaning",hint:hintOf(w[0]),lessonWords:lw}));
    return h("div",{cls:"card"},h("h2",null,"✏️ Exercise 1: What is the word?"),h("p",{cls:"muted small"},"Read the meaning. Write the English word from today's lesson."),
-    quiz(items,(s,c,mis)=>{R.ex1=s;R.mis1=mis;fin()}))}
+    quiz(items,(s,c,mis)=>{R.ex1=s;R.mis1=mis;R.t1=Date.now();fin()}))}
   if(k==="ex2"){const items=shuffle(L.w,n+11).map(w=>{const gp=gapPrompt(w);return{prompt:gp.node,answer:gp.answer,def:w[1],word:w[0],l:n,kind:"gap",full:w[2],hint:hintOf(gp.answer),lessonWords:lw}});
    return h("div",{cls:"card"},h("h2",null,"🧩 Exercise 2: Complete the sentence"),h("p",{cls:"muted small"},"Write the missing word in each sentence."),
     h("div",{cls:"row small",style:"margin-bottom:4px"},h("span",{cls:"muted"},"Today's words: "),...lw.map(w=>h("span",{cls:"chip no",text:w}))),
-    quiz(items,(s,c,mis)=>{R.ex2=s;R.mis2=mis;fin()}))}
+    quiz(items,(s,c,mis)=>{R.ex2=s;R.mis2=mis;R.t2=Date.now();fin()}))}
   if(k==="speak"){const saved=S.sp[n]||[];const c=h("div",{cls:"card"},h("h2",null,"🗣️ Speaking"));
    const fbs=[];
    L.s.forEach((q,i)=>{const ta=h("textarea",{dir:"auto",placeholder:"Answer out loud, then write your answer here…"});ta.value=saved[i]||"";const fb=h("div");fbs.push([ta,fb]);
@@ -2024,10 +2371,10 @@ function Practice(){
 function More(){
  return h("div",null,coach("Here you can <b>send your answers</b> to your teacher, save a <b>backup</b> of your progress, or watch the tour again."),
   h("div",{cls:"card menu"},
-   h("a",{href:"#level"},h("span",{cls:"ic"},"🎯"),h("span",null,"My level and program",h("span",{cls:"d",text:P().ic+" "+P().name+" · change program or take the level test again"}))),
+   h("a",{href:"#level"},h("span",{cls:"ic"},"🎯"),h("span",null,"My level and results",h("span",{cls:"d",text:P().ic+" "+P().name+" · quizzes, results and certificate"}))),
    h("a",{href:"#send-"+current()},h("span",{cls:"ic"},"📤"),h("span",null,"Send answers to my teacher",h("span",{cls:"d"},"Copy a clean summary and paste it in the chat"))),
    h("a",{href:"#backup"},h("span",{cls:"ic"},"💾"),h("span",null,"Backup my progress",h("span",{cls:"d"},"Move your progress to another phone or computer"))),
-   h("a",{href:"#help"},h("span",{cls:"ic"},"❓"),h("span",null,"How the app works",h("span",{cls:"d"},"Watch Sam's tour again"))),
+   h("a",{href:"#help"},h("span",{cls:"ic"},"❓"),h("span",null,"How the app works",h("span",{cls:"d"},"Watch Ziyad's tour again"))),
    h("a",{href:"#more",onclick:e=>{e.preventDefault();const v=prompt("Your name:",S.name||"");if(v&&v.trim()){S.name=v.trim();save();route()}}},h("span",{cls:"ic"},"👤"),h("span",null,"Change my name",h("span",{cls:"d",text:S.name||""}))),
    h("a",{href:"https://www.bbc.co.uk/learningenglish/english/features/6-minute-english",target:"_blank",rel:"noopener"},h("span",{cls:"ic"},"🎧"),h("span",null,"Listening: BBC 6 Minute English",h("span",{cls:"d"},"15 minutes a day (needs internet)")))))}
 function Help(){S.toured=false;save();location.hash="#home";return h("div")}
@@ -2063,7 +2410,7 @@ function Backup(){
     h("button",{cls:"primary",onclick:async()=>{try{await navigator.clipboard.writeText(out.value);msg.textContent="Copied ✓"}catch(e){out.select();msg.textContent="Select the text and copy it"}}},"📋 Copy backup"),
     h("button",{onclick:()=>{try{const a=h("a",{href:URL.createObjectURL(new Blob([out.value],{type:"application/json"})),download:"english-progress.json"});document.body.append(a);a.click();a.remove();msg.textContent="File downloaded ✓"}catch(e){msg.textContent="Download doesn't work here. Use copy."}}},"⬇ Download file")),msg),
   h("div",{cls:"card"},h("h3",null,"Restore a backup"),inp,
-   h("button",{style:"margin-top:8px",onclick:()=>{try{const o=JSON.parse(inp.value);if(!o.res)throw 0;S=o;["res","sp","weak"].forEach(k=>{if(!S[k])S[k]={}});save();msg.textContent="Backup restored ✓";location.hash="#home"}catch(e){msg.textContent="This text is not a valid backup"}}},"Restore")))}
+   h("button",{style:"margin-top:8px",onclick:()=>{try{const o=JSON.parse(inp.value);if(!o.res)throw 0;S=o;SKEYS.forEach(k=>{if(!S[k])S[k]={}});save();msg.textContent="Backup restored ✓";location.hash="#home"}catch(e){msg.textContent="This text is not a valid backup"}}},"Restore")))}
 
 route();
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}

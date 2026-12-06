@@ -1,8 +1,8 @@
 {
  "id": "./",
- "name": "English Vocabulary",
- "short_name": "English",
- "description": "Learn 720 English words in 60 interactive lessons.",
+ "name": "Learn English Today",
+ "short_name": "Learn English",
+ "description": "Learn English step by step with a level test, 90 lessons, quizzes and a final test, from Beginner to Advanced.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
